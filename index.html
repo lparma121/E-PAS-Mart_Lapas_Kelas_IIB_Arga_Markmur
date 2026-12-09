@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>e-PAS Mart | Lapas Kelas IIB Arga Makmur</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Supabase JS -->
@@ -17,20 +17,20 @@
             theme: {
                 extend: {
                     fontFamily: { sans: ['Nunito', 'sans-serif'] },
-                    colors: { primary: '#00AAFF', price: '#fa591d', success: '#03ac0e', danger: '#c62828', bglight: '#f5f5f5' }
+                    colors: { primary: '#00AAFF', primaryDark: '#0088cc', price: '#fa591d', success: '#03ac0e', danger: '#c62828', bglight: '#f4f7fa' }
                 }
             }
         }
     </script>
     <style>
-        body { background-color: #f5f5f5; -webkit-tap-highlight-color: transparent; }
-        .tab-content { display: none; animation: fadeIn 0.3s; padding-bottom: 120px; }
+        body { background-color: #f4f7fa; -webkit-tap-highlight-color: transparent; }
+        .tab-content { display: none; animation: fadeIn 0.25s ease-out; padding-bottom: 120px; }
         .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
         .product-card { transition: all 0.2s ease; }
-        .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-color: #00AAFF; }
+        .product-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -6px rgba(0, 170, 255, 0.15); border-color: #00AAFF; }
         .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
         #overlay-toko-tutup { display: none; position: fixed; inset: 0; background: white; z-index: 999999; justify-content: center; align-items: center; text-align: center; padding: 20px;}
     </style>
@@ -39,82 +39,117 @@
 
     <!-- OVERLAY TOKO TUTUP -->
     <div id="overlay-toko-tutup">
-        <div>
-            <h1 class="text-4xl font-bold mb-4">🚫 MAAF, KANTIN TUTUP</h1>
-            <p class="text-lg text-gray-600 mb-6" id="teks-jam-operasional"></p>
-            <div class="bg-red-50 text-red-700 p-4 rounded-xl font-bold border border-red-200">Silakan kembali di jam operasional! 😊</div>
+        <div class="max-w-md mx-auto">
+            <div class="w-20 h-20 bg-red-100 text-danger rounded-full flex items-center justify-center text-4xl mx-auto mb-4">
+                <i class="fas fa-store-slash"></i>
+            </div>
+            <h1 class="text-3xl font-extrabold mb-2 text-gray-900">Maaf, Kantin Tutup</h1>
+            <p class="text-base text-gray-600 mb-6" id="teks-jam-operasional"></p>
+            <div class="bg-red-50 text-red-700 p-4 rounded-2xl font-bold border border-red-200">Silakan kembali pada jam operasional! 😊</div>
         </div>
     </div>
 
     <!-- HEADER -->
-    <header class="bg-white shadow-sm sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-center items-center">
-            <h1 class="text-2xl font-extrabold text-primary flex items-center gap-2">
-                <i class="fas fa-shopping-bag text-price"></i> e-PAS Mart
-            </h1>
+    <header class="bg-white/95 backdrop-blur border-b border-gray-100 shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-200">
+                    <i class="fas fa-shopping-bag text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold text-gray-900 leading-none">e-PAS <span class="text-primary">Mart</span></h1>
+                    <p class="text-[11px] font-semibold text-gray-400 mt-0.5">Lapas Kelas IIB Arga Makmur</p>
+                </div>
+            </div>
+            <button onclick="document.querySelectorAll('.nav-btn')[1].click()" class="hidden sm:inline-flex items-center gap-2 bg-blue-50 text-primary hover:bg-primary hover:text-white font-bold text-xs px-4 py-2 rounded-full transition">
+                <i class="fas fa-bolt"></i> Belanja Sekarang
+            </button>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4" id="main-content">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5" id="main-content">
         <!-- 1. TAB BERANDA -->
         <div id="tab-beranda" class="tab-content active">
-            <div class="w-full rounded-2xl overflow-hidden shadow-md mb-6 relative bg-gray-200 aspect-[21/9] md:aspect-[32/9]">
+            <div class="w-full rounded-3xl overflow-hidden shadow-lg mb-6 relative bg-gray-200 aspect-[16/9] md:aspect-[32/10]">
                 <img src="https://gdvphhymxlhuarvxwvtm.supabase.co/storage/v1/object/public/KANTIN-ASSETS/banner/unnamed.jpg" alt="Banner" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
-                    <div class="text-white">
-                        <h2 class="text-xl md:text-3xl font-bold mb-1">Selamat Datang di e-PAS Mart! 🎉</h2>
-                        <p class="text-sm md:text-base opacity-90">Layanan Belanja Non-Tunai Lapas Kelas IIB Arga Makmur.</p>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex items-end p-5 md:p-8">
+                    <div class="text-white max-w-2xl">
+                        <span class="inline-block bg-primary/90 text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Layanan Resmi</span>
+                        <h2 class="text-2xl md:text-4xl font-black mb-1 leading-tight">Belanja Praktis & Transparan</h2>
+                        <p class="text-xs md:text-sm text-gray-200">Layanan pemesanan kebutuhan non-tunai untuk WBP Lapas Kelas IIB Arga Makmur (Minimal belanja Rp 30.000).</p>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-gradient-to-r from-blue-500 to-primary text-white p-5 rounded-2xl shadow-md mb-8 flex items-center gap-4">
-                <div class="text-4xl"><i class="fas fa-gift"></i></div>
-                <div>
-                    <h3 class="font-extrabold text-lg">🎁 Program Reward Diskon 10x Belanja!</h3>
-                    <p class="text-xs md:text-sm opacity-90">Uang kode unik yang Anda keluarkan pada setiap transaksi tidak akan hilang. Pada setiap kelipatan 10 transaksi sukses, seluruh akumulasi murni kode unik Anda sebelumnya akan dicairkan sebagai potongan diskon, dan hitungan akan reset kembali dari nol secara adil!</p>
+            <!-- Banner Reward -->
+            <div class="bg-gradient-to-r from-sky-500 via-primary to-blue-600 text-white p-5 md:p-6 rounded-3xl shadow-md shadow-blue-100 mb-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-3xl shrink-0">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <h3 class="font-extrabold text-lg">Reward Diskon 10x Belanja</h3>
+                        <span class="bg-yellow-300 text-gray-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">OTOMATIS TERPOTONG</span>
+                    </div>
+                    <p class="text-xs md:text-sm text-blue-50 leading-relaxed">
+                        Setiap kode unik pada transaksi sukses terakumulasi. Pada transaksi ke-10 (setiap kelipatan 10 transaksi belum diklaim), seluruh akumulasi kode unik langsung menjadi <b>potongan nominal transfer</b> dan hitungan direset dari 0.
+                    </p>
                 </div>
             </div>
 
-            <h3 class="text-center text-xl font-bold text-gray-800 mb-6">🛒 Cara Mudah Berbelanja</h3>
+            <h3 class="text-center text-xl font-extrabold text-gray-800 mb-5">Alur Belanja Mudah</h3>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                <div class="bg-white p-4 rounded-xl text-center shadow-sm border border-gray-100">
-                    <img src="https://img.icons8.com/fluency/96/shopping-cart.png" class="h-16 mx-auto mb-3">
-                    <h4 class="font-bold text-sm mb-1">1. Pilih Barang</h4><p class="text-xs text-gray-500">Masukkan barang ke troli.</p>
+                <div class="bg-white p-4 rounded-2xl text-center shadow-sm border border-gray-100">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50 text-primary flex items-center justify-center text-xl mx-auto mb-3 font-extrabold">1</div>
+                    <h4 class="font-extrabold text-sm mb-1">Pilih Produk</h4><p class="text-xs text-gray-500">Minimal belanja Rp 30.000.</p>
                 </div>
-                <div class="bg-white p-4 rounded-xl text-center shadow-sm border border-gray-100">
-                    <img src="https://img.icons8.com/fluency/96/money-transfer.png" class="h-16 mx-auto mb-3">
-                    <h4 class="font-bold text-sm mb-1">2. Pembayaran</h4><p class="text-xs text-gray-500">Isi data & transfer nominal.</p>
+                <div class="bg-white p-4 rounded-2xl text-center shadow-sm border border-gray-100">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-50 text-price flex items-center justify-center text-xl mx-auto mb-3 font-extrabold">2</div>
+                    <h4 class="font-extrabold text-sm mb-1">Cek & Transfer</h4><p class="text-xs text-gray-500">Diskon & voucher otomatis dihitung.</p>
                 </div>
-                <div class="bg-white p-4 rounded-xl text-center shadow-sm border border-gray-100">
-                    <img src="https://img.icons8.com/fluency/96/receipt.png" class="h-16 mx-auto mb-3">
-                    <h4 class="font-bold text-sm mb-1">3. Simpan Resi</h4><p class="text-xs text-gray-500">Upload bukti untuk e-Struk.</p>
+                <div class="bg-white p-4 rounded-2xl text-center shadow-sm border border-gray-100">
+                    <div class="w-12 h-12 rounded-2xl bg-green-50 text-success flex items-center justify-center text-xl mx-auto mb-3 font-extrabold">3</div>
+                    <h4 class="font-extrabold text-sm mb-1">Upload Bukti</h4><p class="text-xs text-gray-500">Simpan resi & e-Struk resmi.</p>
                 </div>
-                <div class="bg-white p-4 rounded-xl text-center shadow-sm border border-gray-100">
-                    <img src="https://img.icons8.com/fluency/96/in-transit.png" class="h-16 mx-auto mb-3">
-                    <h4 class="font-bold text-sm mb-1">4. Pantau</h4><p class="text-xs text-gray-500">Cek status penyerahan.</p>
+                <div class="bg-white p-4 rounded-2xl text-center shadow-sm border border-gray-100">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl mx-auto mb-3 font-extrabold">4</div>
+                    <h4 class="font-extrabold text-sm mb-1">Pantau Status</h4><p class="text-xs text-gray-500">Lacak proses penyerahan barang.</p>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-blue-50 border border-blue-100 p-5 rounded-xl text-center"><i class="fas fa-credit-card text-3xl text-primary mb-2"></i><h4 class="font-bold text-primary mb-1">100% Cashless</h4></div>
-                <div class="bg-green-50 border border-green-100 p-5 rounded-xl text-center"><i class="fas fa-shield-alt text-3xl text-success mb-2"></i><h4 class="font-bold text-success mb-1">Aman & Terpantau</h4></div>
-                <div class="bg-orange-50 border border-orange-100 p-5 rounded-xl text-center"><i class="fas fa-file-invoice text-3xl text-price mb-2"></i><h4 class="font-bold text-price mb-1">Bukti Transparan</h4></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white border border-blue-100 p-5 rounded-2xl flex items-center gap-4 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-primary flex items-center justify-center text-xl shrink-0"><i class="fas fa-credit-card"></i></div>
+                    <div><h4 class="font-extrabold text-gray-900 text-sm">100% Cashless</h4><p class="text-xs text-gray-500">Pembayaran terverifikasi via transfer.</p></div>
+                </div>
+                <div class="bg-white border border-green-100 p-5 rounded-2xl flex items-center gap-4 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-green-50 text-success flex items-center justify-center text-xl shrink-0"><i class="fas fa-shield-alt"></i></div>
+                    <div><h4 class="font-extrabold text-gray-900 text-sm">Aman & Terpantau</h4><p class="text-xs text-gray-500">Dilengkapi bukti penyerahan resmi.</p></div>
+                </div>
+                <div class="bg-white border border-orange-100 p-5 rounded-2xl flex items-center gap-4 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-orange-50 text-price flex items-center justify-center text-xl shrink-0"><i class="fas fa-file-invoice"></i></div>
+                    <div><h4 class="font-extrabold text-gray-900 text-sm">Bukti Transparan</h4><p class="text-xs text-gray-500">Rincian jelas & refund voucher.</p></div>
+                </div>
             </div>
-        </div>
-        <div class="mt-8 mb-4">
-                <h3 class="text-center text-xl font-bold text-gray-800 mb-6">⭐ Apa Kata Mereka?</h3>
+
+            <div class="mt-6 mb-4">
+                <h3 class="text-center text-xl font-extrabold text-gray-800 mb-5">⭐ Apa Kata Pemesan?</h3>
                 <div id="ulasanContainer" class="flex overflow-x-auto gap-4 pb-4 snap-x">
-                <div class="w-full text-center text-sm py-4 text-gray-500">
-                    <i class="fas fa-spinner fa-spin text-primary"></i> Memuat ulasan...
+                    <div class="w-full text-center text-sm py-4 text-gray-500">
+                        <i class="fas fa-spinner fa-spin text-primary"></i> Memuat ulasan...
+                    </div>
                 </div>
             </div>
         </div>
-        
+
         <!-- 2. TAB ETALASE (PESAN BARANG) -->
         <div id="tab-pesan" class="tab-content">
-            <div class="relative w-full md:w-1/2 mx-auto mb-6">
-                <input type="text" id="searchInput" placeholder="🔍 Cari nama barang..." class="w-full px-5 py-3 rounded-full border border-gray-300 focus:outline-none focus:border-primary shadow-sm">
+            <div class="max-w-xl mx-auto mb-6">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="searchInput" placeholder="Cari nama barang di kantin..." class="w-full pl-11 pr-5 py-3.5 rounded-2xl bg-white border border-gray-200 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 shadow-sm text-sm font-semibold">
+                </div>
+                <p class="text-center text-xs text-gray-500 font-bold mt-2"><i class="fas fa-info-circle text-primary mr-1"></i> Minimal belanja per pesanan: <span class="text-gray-800">Rp 30.000</span></p>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4" id="productGrid">
                 <div class="col-span-full text-center py-10"><i class="fas fa-spinner fa-spin text-3xl text-primary"></i> Memuat Produk...</div>
@@ -125,95 +160,147 @@
         <div id="tab-checkout" class="tab-content">
             <div class="max-w-xl mx-auto">
                 <div id="checkout-form-container">
-                    <h3 class="text-xl font-bold mb-4"><i class="fas fa-wallet text-primary"></i> Proses Pembayaran</h3>
-                    
-                    <!-- Form Pengiriman (No WA di atas agar bisa dicek otomatis) -->
-                    <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm mb-4 space-y-4">
-                        <div><label class="text-sm font-bold block mb-1">Nama Pengirim</label><input type="text" id="p_nama" class="w-full px-3 py-2 rounded-lg border border-gray-300"></div>
-                        <div><label class="text-sm font-bold block mb-1">Nama WBP + Bin/Binti (Penerima)</label><input type="text" id="p_wbp" class="w-full px-3 py-2 rounded-lg border border-gray-300"></div>
-                        <div>
-                            <label class="text-sm font-bold block mb-1">Nomor WhatsApp (Cek Reward Akumulasi Kode Unik)</label>
-                            <input type="text" id="p_wa" onblur="cekRewardLoyalitas()" placeholder="08xxxxxxxxxx" class="w-full px-3 py-2 rounded-lg border border-gray-300">
-                            <p id="infoRewardWa" class="text-xs mt-1 font-bold text-primary hidden"></p>
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-extrabold text-gray-900"><i class="fas fa-wallet text-primary mr-1"></i> Proses Pembayaran</h3>
+                        <span class="text-xs font-bold text-gray-500 bg-white px-3 py-1 rounded-full border">Min. Rp 30.000</span>
+                    </div>
+
+                    <!-- Peringatan Minimal Belanja -->
+                    <div id="alertMinBelanja" class="hidden bg-amber-50 border border-amber-300 text-amber-900 p-4 rounded-2xl mb-4 flex items-start gap-3">
+                        <i class="fas fa-exclamation-triangle text-amber-600 text-lg mt-0.5 shrink-0"></i>
+                        <div class="text-xs leading-relaxed">
+                            <p class="font-extrabold text-sm mb-0.5">Minimal Belanja Rp 30.000 Belum Tercapai</p>
+                            <p id="teksKurangBelanja">Tambahkan barang lagi agar total belanja mencapai minimal Rp 30.000.</p>
                         </div>
                     </div>
 
-                    <!-- Voucher Section -->
-                    <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm mb-4">
-                        <label class="text-sm font-bold text-gray-700 mb-2 block">🎫 Gunakan Voucher Refund</label>
+                    <!-- Data Pemesan & Progress Reward 10x -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm mb-4 space-y-4">
+                        <div>
+                            <label class="text-xs font-extrabold uppercase tracking-wide text-gray-600 block mb-1.5">Nama Pengirim</label>
+                            <input type="text" id="p_nama" placeholder="Nama lengkap Anda" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-primary text-sm font-semibold">
+                        </div>
+                        <div>
+                            <label class="text-xs font-extrabold uppercase tracking-wide text-gray-600 block mb-1.5">Nama WBP + Bin/Binti (Penerima)</label>
+                            <input type="text" id="p_wbp" placeholder="Contoh: Budi Santoso Bin Ahmad" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-primary text-sm font-semibold">
+                        </div>
+                        <div>
+                            <label class="text-xs font-extrabold uppercase tracking-wide text-gray-600 block mb-1.5">Nomor WhatsApp (Otomatis Cek Diskon 10x)</label>
+                            <input type="tel" id="p_wa" oninput="handleWaInput()" onblur="cekRewardLoyalitas()" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-primary text-sm font-bold">
+                            
+                            <!-- Kartu Progres & Diskon Reward -->
+                            <div id="cardRewardWa" class="hidden mt-3 p-3.5 rounded-xl border bg-gradient-to-r from-blue-50 to-sky-50 border-blue-200">
+                                <div class="flex justify-between items-center text-xs font-extrabold mb-1.5">
+                                    <span class="text-primary"><i class="fas fa-award mr-1"></i> Progress Reward 10x</span>
+                                    <span id="badgeProgressWa" class="bg-primary text-white px-2 py-0.5 rounded-full text-[11px]">0 / 10</span>
+                                </div>
+                                <div class="w-full bg-blue-100 h-2 rounded-full overflow-hidden mb-2">
+                                    <div id="barProgressWa" class="bg-primary h-full transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                                <p id="infoRewardWa" class="text-xs font-bold text-gray-700 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Voucher Refund -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm mb-4">
+                        <label class="text-xs font-extrabold uppercase tracking-wide text-gray-600 mb-2 block"><i class="fas fa-ticket-alt text-price mr-1"></i> Voucher Refund (Opsional)</label>
                         <div class="flex gap-2">
-                            <input type="text" id="inputVoucher" placeholder="Contoh: REF-1234" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:border-primary focus:outline-none">
-                            <button onclick="cekVoucher()" class="bg-gray-800 text-white px-4 rounded-lg font-bold">Cek</button>
+                            <input type="text" id="inputVoucher" placeholder="Contoh: REF-1234" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-primary focus:outline-none text-sm font-bold uppercase">
+                            <button type="button" onclick="cekVoucher()" class="bg-gray-900 hover:bg-gray-800 text-white px-5 rounded-xl font-bold text-sm transition shrink-0">Pakai</button>
                         </div>
-                        <p id="pesanVoucher" class="text-sm mt-2 font-bold"></p>
+                        <p id="pesanVoucher" class="text-xs mt-2 font-bold"></p>
                     </div>
 
-                    <!-- Ringkasan Belanja -->
-                    <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm mb-4">
-                        <h4 class="font-bold mb-3 border-b pb-2">Ringkasan Pesanan</h4>
-                        <div id="listCheckout" class="text-sm text-gray-600 mb-3 space-y-1"></div>
-                        <div id="infoVoucherDipakai" class="text-sm text-primary font-bold mb-3 hidden"></div>
-                        <div id="infoDiskonReward" class="text-sm text-success font-bold mb-3 hidden"></div>
+                    <!-- Ringkasan & Nominal Transfer -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm mb-4">
+                        <h4 class="font-extrabold text-sm uppercase tracking-wide text-gray-700 mb-3 pb-2 border-b">Ringkasan Tagihan</h4>
+                        <div id="listCheckout" class="text-sm text-gray-700 mb-3 space-y-1.5"></div>
                         
-                        <div class="bg-blue-50 border-2 border-dashed border-primary p-4 rounded-xl text-center">
-                            <p class="text-xs text-gray-600 mb-1">Total + Kode Unik (<b class="text-red-600" id="txtKodeUnik"></b>)</p>
-                            <h3 class="text-primary font-bold text-sm mb-1">TOTAL TRANSFER:</h3>
-                            <h2 class="text-2xl font-extrabold text-gray-900 mb-3" id="txtTotalTransfer">Rp0</h2>
-                            <button onclick="salinTotal()" class="w-full bg-white border border-primary text-primary font-bold py-2 rounded-lg text-sm flex justify-center items-center gap-2 hover:bg-blue-100 transition">
-                                <i class="fas fa-copy"></i> Salin Nominal
+                        <div class="border-t pt-3 space-y-1.5 text-sm">
+                            <div class="flex justify-between text-gray-600">
+                                <span>Subtotal Barang (Min. Rp 30.000)</span>
+                                <span id="txtSubtotalBarang" class="font-bold">Rp0</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Kode Unik Verifikasi</span>
+                                <span id="txtKodeUnikRow" class="font-bold text-red-600">+ Rp0</span>
+                            </div>
+                            <div id="rowDiskonReward" class="hidden flex justify-between text-success font-extrabold bg-green-50 px-2.5 py-1.5 rounded-lg">
+                                <span><i class="fas fa-gift mr-1"></i> Diskon Reward 10x</span>
+                                <span id="txtDiskonReward">- Rp0</span>
+                            </div>
+                            <div id="rowDiskonVoucher" class="hidden flex justify-between text-primary font-extrabold bg-blue-50 px-2.5 py-1.5 rounded-lg">
+                                <span><i class="fas fa-ticket-alt mr-1"></i> Potongan Voucher</span>
+                                <span id="txtDiskonVoucher">- Rp0</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-blue-50 to-sky-100 border-2 border-dashed border-primary p-4 rounded-2xl text-center mt-4">
+                            <p class="text-[11px] font-bold text-gray-600 uppercase tracking-wider">Nominal Yang Harus Ditransfer</p>
+                            <h2 class="text-3xl font-black text-gray-900 my-1" id="txtTotalTransfer">Rp0</h2>
+                            <p class="text-[11px] text-gray-500 mb-3" id="catatanTransferLunas">Transfer tepat hingga digit terakhir agar mudah dicek</p>
+                            <button type="button" onclick="salinTotal()" class="w-full bg-white border border-primary text-primary font-extrabold py-2.5 rounded-xl text-xs flex justify-center items-center gap-2 hover:bg-primary hover:text-white transition shadow-sm">
+                                <i class="fas fa-copy"></i> Salin Nominal Transfer
                             </button>
-                            <p class="text-xs text-green-600 mt-2 hidden font-bold" id="msgCopyTotal">✅ Nominal Tersalin!</p>
+                            <p class="text-xs text-green-700 mt-2 hidden font-extrabold" id="msgCopyTotal">✅ Nominal transfer berhasil disalin!</p>
                         </div>
                     </div>
                     
-                    <!-- Form Rekening & Upload -->
-                    <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm mb-4 space-y-4">
+                    <!-- Rekening & Upload Bukti -->
+                    <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm mb-4 space-y-4">
                         <div>
-                            <label class="text-sm font-bold block mb-1">Metode Pembayaran</label>
-                            <select id="caraBayar" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-gray-100 focus:outline-none" readonly>
+                            <label class="text-xs font-extrabold uppercase tracking-wide text-gray-600 block mb-1.5">Metode Pembayaran</label>
+                            <select id="caraBayar" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-gray-50 text-sm font-bold focus:outline-none">
                                 <option value="Transfer Bank">🏦 Transfer Bank (BRI)</option>
                             </select>
                             
-                            <div class="mt-3 p-4 bg-blue-50 border border-blue-200 rounded-xl">
-                                <p class="text-xs text-blue-800 mb-1">Bank Tujuan:</p>
-                                <p class="font-bold text-gray-900">BANK BRI</p>
-                                <p class="text-xs text-blue-800 mt-2 mb-1">Nomor Rekening:</p>
-                                <div class="flex items-center justify-between bg-white px-3 py-2 border border-gray-200 rounded-lg">
-                                    <span class="font-mono font-bold text-lg text-primary tracking-wider" id="txtNoRek">031801001106561</span>
-                                    <button onclick="salinRekening()" class="text-primary hover:text-blue-700 bg-blue-50 p-2 rounded text-sm flex items-center gap-1 font-bold transition">
+                            <div id="boxRekeningTujuan" class="mt-3 p-4 bg-blue-50/80 border border-blue-200 rounded-2xl">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-bold text-blue-900">Bank Tujuan</span>
+                                    <span class="text-xs font-extrabold text-blue-900 bg-white px-2.5 py-0.5 rounded-full border border-blue-200">BANK BRI</span>
+                                </div>
+                                <div class="flex items-center justify-between bg-white px-3.5 py-2.5 border border-blue-100 rounded-xl mt-2">
+                                    <span class="font-mono font-extrabold text-base sm:text-lg text-primary tracking-wider" id="txtNoRek">031801001106561</span>
+                                    <button type="button" onclick="salinRekening()" class="text-primary hover:bg-primary hover:text-white bg-blue-50 px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 font-extrabold transition">
                                         <i class="fas fa-copy"></i> Salin
                                     </button>
                                 </div>
-                                <p class="text-[11px] text-gray-500 mt-1 italic">a.n Kantin Koperasi Lapas</p>
-                                <p class="text-xs text-green-600 mt-1 hidden font-bold" id="msgCopyRek">✅ Nomor Rekening Tersalin!</p>
+                                <p class="text-[11px] text-gray-600 mt-1.5 font-semibold">a.n Kantin Koperasi Lapas</p>
+                                <p class="text-xs text-green-700 mt-1 hidden font-extrabold" id="msgCopyRek">✅ Nomor rekening tersalin!</p>
                             </div>
                         </div>
-                        <div>
-                            <label class="text-sm font-bold block mb-1">Upload Bukti Transfer</label>
-                            <input type="file" id="p_bukti" accept="image/jpeg, image/png" class="w-full text-sm border border-gray-300 rounded-lg file:mr-4 file:py-2 file:px-4 file:rounded-l-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-blue-600">
+
+                        <div id="boxUploadBukti">
+                            <label class="text-xs font-extrabold uppercase tracking-wide text-gray-600 block mb-1.5">Upload Bukti Transfer</label>
+                            <input type="file" id="p_bukti" accept="image/jpeg, image/png" class="w-full text-xs border border-gray-200 rounded-xl file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-primary file:text-white hover:file:bg-primaryDark cursor-pointer">
                         </div>
-                        <button onclick="prosesPesanan()" id="btnKirimPesanan" class="w-full bg-primary text-white font-bold py-3 rounded-xl hover:bg-blue-600 transition flex justify-center items-center gap-2">
-                            <i class="fas fa-paper-plane"></i> Kirim Pesanan
+
+                        <button type="button" onclick="prosesPesanan()" id="btnKirimPesanan" class="w-full bg-gradient-to-r from-primary to-blue-600 hover:opacity-95 text-white font-extrabold py-3.5 rounded-2xl shadow-lg shadow-blue-200 transition flex justify-center items-center gap-2 text-sm">
+                            <i class="fas fa-paper-plane"></i> Kirim Pesanan Sekarang
                         </button>
                     </div>
                 </div>
 
                 <!-- Tampilan Sukses & Struk -->
-                <div id="sukses-container" class="hidden text-center bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
-                    <div class="text-5xl text-success mb-4"><i class="fas fa-check-circle"></i></div>
-                    <h3 class="text-xl font-bold mb-2">Pesanan Berhasil Dikirim!</h3>
+                <div id="sukses-container" class="hidden text-center bg-white p-6 rounded-3xl border border-gray-100 shadow-md">
+                    <div class="w-16 h-16 bg-green-100 text-success rounded-full flex items-center justify-center text-3xl mx-auto mb-3">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-gray-900 mb-1">Pesanan Berhasil Dikirim!</h3>
+                    <p class="text-xs text-gray-500 mb-4">Simpan nomor resi berikut untuk melacak status pesanan Anda.</p>
                     
-                    <div class="bg-blue-50 border-2 border-dashed border-primary p-4 rounded-xl cursor-pointer mb-4" onclick="salinResi()">
-                        <p class="text-xs text-gray-500 mb-1">KLIK UNTUK SALIN RESI</p>
-                        <h2 class="text-xl font-extrabold text-primary" id="txtResiSukses"></h2>
-                        <p class="text-xs text-green-600 mt-1 hidden" id="msgCopyResi">✅ Tersalin!</p>
+                    <div class="bg-blue-50 border-2 border-dashed border-primary p-4 rounded-2xl cursor-pointer mb-4 hover:bg-blue-100/60 transition" onclick="salinResi()">
+                        <p class="text-[11px] font-bold text-gray-500 mb-0.5">KLIK UNTUK SALIN NOMOR RESI</p>
+                        <h2 class="text-xl font-black text-primary tracking-wide" id="txtResiSukses"></h2>
+                        <p class="text-xs text-green-700 mt-1 hidden font-extrabold" id="msgCopyResi">✅ Resi tersalin!</p>
                     </div>
                     
-                    <img id="imgStruk" class="w-full max-w-[300px] mx-auto border border-gray-300 mb-4 rounded shadow-sm">
+                    <img id="imgStruk" class="w-full max-w-[300px] mx-auto border border-gray-200 mb-4 rounded-2xl shadow-sm">
                     
-                    <div class="flex gap-2">
-                        <a id="btnDownloadStruk" download="Struk_Kantin.jpg" class="w-1/2 bg-gray-800 text-white font-bold py-2 rounded-xl block"><i class="fas fa-download"></i> Download</a>
-                        <button onclick="belanjaLagi()" class="w-1/2 border-2 border-gray-800 text-gray-800 font-bold py-2 rounded-xl"><i class="fas fa-sync"></i> Belanja Lagi</button>
+                    <div class="flex gap-2.5">
+                        <a id="btnDownloadStruk" download="Struk_Kantin.jpg" class="w-1/2 bg-gray-900 hover:bg-gray-800 text-white font-extrabold py-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition"><i class="fas fa-download"></i> Unduh Struk</a>
+                        <button type="button" onclick="belanjaLagi()" class="w-1/2 border-2 border-gray-900 text-gray-900 hover:bg-gray-100 font-extrabold py-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition"><i class="fas fa-sync"></i> Belanja Lagi</button>
                     </div>
                 </div>
             </div>
@@ -221,13 +308,14 @@
 
         <!-- 4. TAB LACAK PESANAN -->
         <div id="tab-lacak" class="tab-content">
-            <div class="max-w-md mx-auto bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                <h3 class="text-xl font-bold mb-4 text-center">Lacak Pesanan & Refund</h3>
-                <div class="mb-4">
-                    <input type="text" id="inputLacak" placeholder="Masukkan 4 Digit / Resi Lengkap" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:border-primary">
+            <div class="max-w-md mx-auto bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+                <h3 class="text-xl font-extrabold mb-1 text-center text-gray-900">Lacak Pesanan & Refund</h3>
+                <p class="text-xs text-gray-500 text-center mb-5">Masukkan nomor resi lengkap atau 4 karakter terakhir</p>
+                <div class="mb-3">
+                    <input type="text" id="inputLacak" placeholder="Contoh: KANTIN-0912-ABCD atau ABCD" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-primary text-sm font-bold uppercase">
                 </div>
-                <button onclick="lacakPesanan()" class="w-full bg-primary text-white font-bold py-3 rounded-xl hover:bg-blue-600 transition">
-                    <i class="fas fa-search mr-2"></i> Lacak Sekarang
+                <button type="button" onclick="lacakPesanan()" class="w-full bg-primary hover:bg-primaryDark text-white font-extrabold py-3 rounded-xl transition shadow-md shadow-blue-100">
+                    <i class="fas fa-search mr-1.5"></i> Lacak Sekarang
                 </button>
                 
                 <div id="hasilLacak" class="mt-6 hidden"></div>
@@ -236,44 +324,49 @@
     </main>
 
     <!-- MODAL KERANJANG -->
-    <div id="modalCart" class="fixed inset-0 bg-black/50 z-[9999] hidden justify-center items-end sm:items-center">
-        <div class="bg-white w-full sm:w-[400px] rounded-t-2xl sm:rounded-2xl max-h-[80vh] flex flex-col animation-slide-up">
+    <div id="modalCart" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-[9999] hidden justify-center items-end sm:items-center">
+        <div class="bg-white w-full sm:w-[420px] rounded-t-3xl sm:rounded-3xl max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
             <div class="p-4 border-b flex justify-between items-center">
-                <h3 class="font-bold text-lg">🛒 Keranjang Belanja</h3>
-                <button onclick="toggleCartModal()" class="text-gray-500 text-xl font-bold">&times;</button>
+                <h3 class="font-extrabold text-base text-gray-900"><i class="fas fa-shopping-cart text-primary mr-1.5"></i> Keranjang Belanja</h3>
+                <button onclick="toggleCartModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center font-bold hover:bg-gray-200">&times;</button>
             </div>
-            <div id="isiModalCart" class="p-4 overflow-y-auto flex-grow space-y-3"></div>
+            <div id="isiModalCart" class="p-4 overflow-y-auto flex-grow space-y-2.5"></div>
             <div class="p-4 border-t bg-gray-50">
-                <div class="flex justify-between font-bold text-lg mb-3"><span>Total:</span><span id="totModalCart" class="text-price">Rp0</span></div>
-                <button onclick="lanjutPembayaran()" class="w-full bg-primary text-white font-bold py-3 rounded-xl hover:bg-blue-600">💳 Lanjut ke Pembayaran</button>
+                <p id="statusMinCart" class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg mb-2.5 hidden">Minimal belanja Rp 30.000</p>
+                <div class="flex justify-between font-extrabold text-base mb-3">
+                    <span class="text-gray-600">Total Barang:</span>
+                    <span id="totModalCart" class="text-price text-lg">Rp0</span>
+                </div>
+                <button onclick="lanjutPembayaran()" class="w-full bg-primary hover:bg-primaryDark text-white font-extrabold py-3 rounded-xl shadow-md shadow-blue-100 transition">💳 Lanjut ke Pembayaran</button>
             </div>
         </div>
     </div>
 
     <!-- FLOATING CART BAR -->
-    <div id="floatingCart" class="fixed bottom-[80px] left-1/2 transform -translate-x-1/2 w-[90%] max-w-md bg-white rounded-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.15)] border-2 border-primary p-3 flex justify-between items-center transition-transform duration-300 translate-y-40 z-40">
+    <div id="floatingCart" class="fixed bottom-[78px] left-1/2 transform -translate-x-1/2 w-[92%] max-w-md bg-gray-900 text-white rounded-2xl shadow-2xl px-4 py-3 flex justify-between items-center transition-transform duration-300 translate-y-40 z-40">
         <div>
-            <p class="text-xs text-gray-500 font-bold mb-0">Total Belanja</p>
-            <p class="text-lg font-extrabold text-price leading-none" id="cartTotalBar">Rp0</p>
+            <p class="text-[11px] text-gray-400 font-bold mb-0.5"><span id="cartCountBar">0</span> item • <span id="cartMinHint" class="text-amber-300">Min. Rp 30.000</span></p>
+            <p class="text-base font-black text-white leading-none" id="cartTotalBar">Rp0</p>
         </div>
-        <button onclick="toggleCartModal()" class="bg-primary text-white px-5 py-2 rounded-xl font-bold hover:bg-blue-600 transition flex items-center gap-2">
-            <i class="fas fa-shopping-cart"></i> Troli
+        <button onclick="toggleCartModal()" class="bg-primary hover:bg-primaryDark text-white px-4 py-2.5 rounded-xl font-extrabold text-xs transition flex items-center gap-2 shadow">
+            <i class="fas fa-shopping-cart"></i> Lihat Troli
         </button>
     </div>
 
     <!-- BOTTOM NAVIGATION -->
-    <nav class="fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around pb-safe pt-2 z-50 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
-        <button onclick="switchTab('tab-beranda', this)" class="nav-btn active flex flex-col items-center p-2 text-primary w-1/4 transition-colors">
-            <i class="fas fa-home text-xl mb-1"></i><span class="text-[11px] font-bold">Beranda</span>
+    <nav class="fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around pb-safe pt-1.5 z-50 shadow-[0_-4px_15px_rgba(0,0,0,0.04)]">
+        <button onclick="switchTab('tab-beranda', this)" class="nav-btn active flex flex-col items-center py-1.5 px-2 text-primary w-1/4 transition-colors">
+            <i class="fas fa-home text-lg mb-1"></i><span class="text-[11px] font-extrabold">Beranda</span>
         </button>
-        <button onclick="switchTab('tab-pesan', this)" class="nav-btn flex flex-col items-center p-2 text-gray-400 w-1/4 transition-colors">
-            <i class="fas fa-store text-xl mb-1"></i><span class="text-[11px] font-bold">Etalase</span>
+        <button onclick="switchTab('tab-pesan', this)" class="nav-btn flex flex-col items-center py-1.5 px-2 text-gray-400 w-1/4 transition-colors relative">
+            <i class="fas fa-store text-lg mb-1"></i><span class="text-[11px] font-extrabold">Etalase</span>
         </button>
-        <button onclick="switchTab('tab-checkout', this)" class="nav-btn flex flex-col items-center p-2 text-gray-400 w-1/4 transition-colors">
-            <i class="fas fa-wallet text-xl mb-1"></i><span class="text-[11px] font-bold">Bayar</span>
+        <button onclick="switchTab('tab-checkout', this)" class="nav-btn flex flex-col items-center py-1.5 px-2 text-gray-400 w-1/4 transition-colors relative">
+            <span id="badgeNavBayar" class="hidden absolute top-0.5 right-4 sm:right-8 bg-price text-white text-[10px] font-black px-1.5 py-0.2 rounded-full">0</span>
+            <i class="fas fa-wallet text-lg mb-1"></i><span class="text-[11px] font-extrabold">Bayar</span>
         </button>
-        <button onclick="switchTab('tab-lacak', this)" class="nav-btn flex flex-col items-center p-2 text-gray-400 w-1/4 transition-colors">
-            <i class="fas fa-search-location text-xl mb-1"></i><span class="text-[11px] font-bold">Lacak</span>
+        <button onclick="switchTab('tab-lacak', this)" class="nav-btn flex flex-col items-center py-1.5 px-2 text-gray-400 w-1/4 transition-colors">
+            <i class="fas fa-search-location text-lg mb-1"></i><span class="text-[11px] font-extrabold">Lacak</span>
         </button>
     </nav>
 
@@ -291,6 +384,8 @@
         // 2. CEK JAM OPERASIONAL
         // ==========================================
         const JAM_BUKA = 8, JAM_TUTUP = 17;
+        const MIN_BELANJA = 30000;
+
         function cekJamOperasional() {
             const now = new Date();
             const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
@@ -314,11 +409,24 @@
         let kodeUnik = Math.floor(Math.random() * (299 - 11 + 1)) + 11;
         let activeVoucher = { id: null, saldo: 0, kode: null };
         let diskonRewardLoyalitas = 0; 
-        let idTransaksiDiklaim = []; // Menyimpan ID pesanan yang kode uniknya dicairkan
+        let idTransaksiDiklaim = [];
         let finalTotalRaw = 0;
+        let waCheckTimer = null;
 
-        const formatRp = (angka) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(angka);
-        
+        const formatRp = (angka) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Math.max(0, Math.round(angka || 0)));
+
+        function normalisasiWA(rawWa) {
+            let clean = (rawWa || '').replace(/\D/g, '');
+            if (clean.startsWith('0')) {
+                clean = '62' + clean.slice(1);
+            }
+            return clean;
+        }
+
+        function getSubtotalKeranjang() {
+            return keranjang.reduce((sum, x) => sum + (x.harga * x.qty), 0);
+        }
+
         function generateResi() {
             const now = new Date();
             const d = String(now.getDate()).padStart(2,'0') + String(now.getMonth()+1).padStart(2,'0');
@@ -353,7 +461,7 @@
             grid.innerHTML = "";
             const filtered = products.filter(p => p.nama_barang.toLowerCase().includes(search.toLowerCase()));
             
-            if(filtered.length === 0) { grid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500 font-bold">Tidak ditemukan/stok habis.</div>`; return; }
+            if(filtered.length === 0) { grid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500 font-bold">Tidak ditemukan / stok habis.</div>`; return; }
 
             filtered.forEach(p => {
                 const isKritis = p.stok < 5;
@@ -362,20 +470,20 @@
                 const imgUrl = p.gambar_url || "https://cdn-icons-png.flaticon.com/512/2515/2515263.png";
                 
                 let btnHTML = qty > 0 
-                    ? `<div class="flex justify-between items-center bg-green-50 border border-success rounded-xl overflow-hidden text-sm">
-                        <button onclick="updateQty(${p.id}, -1)" class="px-3 py-2 text-success font-bold hover:bg-green-100">-</button>
-                        <span class="font-bold text-success">${qty} di Troli</span>
-                        <button onclick="updateQty(${p.id}, 1, ${p.stok})" class="px-3 py-2 text-success font-bold hover:bg-green-100">+</button>
+                    ? `<div class="flex justify-between items-center bg-green-50 border border-success rounded-xl overflow-hidden text-xs font-extrabold">
+                        <button onclick="updateQty(${p.id}, -1)" class="px-3 py-2 text-success hover:bg-green-100">-</button>
+                        <span class="text-success">${qty} di Troli</span>
+                        <button onclick="updateQty(${p.id}, 1, ${p.stok})" class="px-3 py-2 text-success hover:bg-green-100">+</button>
                        </div>`
-                    : `<button onclick="tambahItem(${p.id})" class="w-full bg-white text-primary font-bold py-2 rounded-xl text-sm border-2 border-primary hover:bg-primary hover:text-white transition">+ Keranjang</button>`;
+                    : `<button onclick="tambahItem(${p.id})" class="w-full bg-blue-50 text-primary font-extrabold py-2 rounded-xl text-xs border border-primary/30 hover:bg-primary hover:text-white transition">+ Keranjang</button>`;
 
                 grid.innerHTML += `
-                    <div class="product-card bg-white rounded-xl border border-gray-200 overflow-hidden flex flex-col h-full">
-                        <img src="${imgUrl}" class="w-full aspect-square object-cover bg-gray-50 p-2 border-b">
+                    <div class="product-card bg-white rounded-2xl border border-gray-100 overflow-hidden flex flex-col h-full shadow-sm">
+                        <img src="${imgUrl}" class="w-full aspect-square object-cover bg-gray-50 p-2 border-b border-gray-100">
                         <div class="p-3 flex flex-col flex-grow">
-                            <h3 class="text-[13px] font-bold text-gray-800 line-clamp-2 mb-1 h-[38px]">${p.nama_barang}</h3>
-                            <p class="text-price font-extrabold text-base mb-1">${formatRp(p.harga)}</p>
-                            <div class="mb-3"><span class="inline-block px-2 py-1 rounded text-[10px] font-bold ${isKritis?'bg-red-100 text-danger':'bg-green-100 text-success'}">${isKritis?'Sisa '+p.stok:'Stok: '+p.stok}</span></div>
+                            <h3 class="text-[13px] font-bold text-gray-800 line-clamp-2 mb-1 min-h-[36px]">${p.nama_barang}</h3>
+                            <p class="text-price font-black text-sm mb-1.5">${formatRp(p.harga)}</p>
+                            <div class="mb-3"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isKritis?'bg-red-100 text-danger':'bg-green-100 text-success'}">${isKritis?'Sisa '+p.stok:'Stok: '+p.stok}</span></div>
                             <div class="mt-auto">${btnHTML}</div>
                         </div>
                     </div>`;
@@ -384,7 +492,14 @@
 
         function tambahItem(id) {
             const p = products.find(x => x.id === id);
-            keranjang.push({ id: p.id, nama: p.nama_barang, harga: p.harga, qty: 1, max: p.stok });
+            if (!p || p.stok <= 0) return Swal.fire('Oops', 'Stok barang habis', 'warning');
+            const existing = keranjang.find(x => x.id === id);
+            if (existing) {
+                if (existing.qty >= p.stok) return Swal.fire('Oops', 'Stok tidak cukup', 'warning');
+                existing.qty += 1;
+            } else {
+                keranjang.push({ id: p.id, nama: p.nama_barang, harga: p.harga, qty: 1, max: p.stok });
+            }
             refreshAll();
         }
 
@@ -417,19 +532,47 @@
             keranjang.forEach(x => {
                 total += x.harga * x.qty; count += x.qty;
                 isi.innerHTML += `
-                    <div class="flex justify-between items-center border border-gray-200 p-2 rounded-xl">
-                        <div class="flex-1">
-                            <p class="text-sm font-bold line-clamp-1">${x.nama}</p>
-                            <p class="text-xs text-gray-500">${x.qty} x ${formatRp(x.harga)}</p>
+                    <div class="flex justify-between items-center border border-gray-100 bg-gray-50/70 p-2.5 rounded-xl">
+                        <div class="flex-1 pr-2">
+                            <p class="text-xs font-extrabold text-gray-800 line-clamp-1">${x.nama}</p>
+                            <p class="text-[11px] text-gray-500 font-semibold">${x.qty} x ${formatRp(x.harga)} = <b class="text-gray-800">${formatRp(x.qty * x.harga)}</b></p>
                         </div>
-                        <button onclick="deleteItem(${x.id})" class="text-danger p-2"><i class="fas fa-trash"></i></button>
+                        <div class="flex items-center gap-1">
+                            <button onclick="updateQty(${x.id}, -1)" class="w-6 h-6 rounded-lg bg-white border text-xs font-bold">-</button>
+                            <span class="text-xs font-extrabold px-1">${x.qty}</span>
+                            <button onclick="updateQty(${x.id}, 1, ${x.max})" class="w-6 h-6 rounded-lg bg-white border text-xs font-bold">+</button>
+                            <button onclick="deleteItem(${x.id})" class="text-danger p-1.5 ml-1"><i class="fas fa-trash text-xs"></i></button>
+                        </div>
                     </div>`;
             });
 
-            if (count === 0) isi.innerHTML = '<p class="text-center text-gray-500 my-5">Keranjang kosong</p>';
+            if (count === 0) isi.innerHTML = '<p class="text-center text-gray-400 text-sm my-6 font-semibold">Keranjang belanja masih kosong</p>';
             
             document.getElementById('totModalCart').innerText = formatRp(total);
             document.getElementById('cartTotalBar').innerText = formatRp(total);
+            document.getElementById('cartCountBar').innerText = count;
+
+            const statusMinCart = document.getElementById('statusMinCart');
+            const minHint = document.getElementById('cartMinHint');
+            if (count > 0 && total < MIN_BELANJA) {
+                const kurang = MIN_BELANJA - total;
+                statusMinCart.innerText = `Kurang ${formatRp(kurang)} lagi untuk mencapai minimal belanja ${formatRp(MIN_BELANJA)}`;
+                statusMinCart.classList.remove('hidden');
+                minHint.innerText = `Kurang ${formatRp(kurang)}`;
+                minHint.className = 'text-amber-300';
+            } else {
+                statusMinCart.classList.add('hidden');
+                minHint.innerText = 'Min. belanja terpenuhi';
+                minHint.className = 'text-emerald-300';
+            }
+
+            const badgeNav = document.getElementById('badgeNavBayar');
+            if (count > 0) {
+                badgeNav.innerText = count;
+                badgeNav.classList.remove('hidden');
+            } else {
+                badgeNav.classList.add('hidden');
+            }
             
             const cartBar = document.getElementById('floatingCart');
             if(count > 0 && document.getElementById('tab-pesan').classList.contains('active')) cartBar.classList.replace('translate-y-40', 'translate-y-0');
@@ -443,118 +586,179 @@
         }
 
         // ==========================================
-        // 5. CHECKOUT, VOUCHER & REWARD AKUMULASI KODE UNIK (DENGAN RESET)
+        // 5. CHECKOUT, VOUCHER & REWARD AKUMULASI KODE UNIK
         // ==========================================
         function lanjutPembayaran() {
             toggleCartModal();
-            document.querySelectorAll('.nav-btn')[2].click(); // Klik tab checkout
+            document.querySelectorAll('.nav-btn')[2].click();
         }
 
         async function cekVoucher() {
-            const kode = document.getElementById('inputVoucher').value.trim();
+            const kode = document.getElementById('inputVoucher').value.trim().toUpperCase();
             const msg = document.getElementById('pesanVoucher');
             if(!kode) return;
             const { data, error } = await db.from('vouchers').select('*').eq('kode_voucher', kode).eq('is_active', true);
             if(data && data.length > 0) {
-                activeVoucher = { id: data[0].id, saldo: data[0].saldo, kode: data[0].kode_voucher };
-                msg.innerHTML = `<span class="text-success">✅ Berhasil! Potongan: ${formatRp(activeVoucher.saldo)}</span>`;
+                activeVoucher = { id: data[0].id, saldo: Number(data[0].saldo) || 0, kode: data[0].kode_voucher };
+                msg.innerHTML = `<span class="text-success"><i class="fas fa-check-circle mr-1"></i> Voucher aktif! Potongan: ${formatRp(activeVoucher.saldo)}</span>`;
             } else {
                 activeVoucher = { id: null, saldo: 0, kode: null };
-                msg.innerHTML = `<span class="text-danger">❌ Kode tidak valid / sudah terpakai.</span>`;
+                msg.innerHTML = `<span class="text-danger"><i class="fas fa-times-circle mr-1"></i> Kode tidak valid atau sudah terpakai.</span>`;
             }
             updateCheckoutUI();
         }
 
-        // FUNGSI CEK REWARD BERDASARKAN TRANSAKSI YANG BELUM DIKLAIM (KODE_UNIK_KLAIM = FALSE)
-        async function cekRewardLoyalitas() {
-            const wa = document.getElementById('p_wa').value.trim();
-            const infoWa = document.getElementById('infoRewardWa');
-            diskonRewardLoyalitas = 0; 
-            idTransaksiDiklaim = []; // Reset penampung ID
+        function handleWaInput() {
+            clearTimeout(waCheckTimer);
+            waCheckTimer = setTimeout(() => {
+                cekRewardLoyalitas();
+            }, 400);
+        }
 
-            if (!wa || wa.length < 5) {
-                infoWa.classList.add('hidden');
+        async function cekRewardLoyalitas() {
+            const rawWa = document.getElementById('p_wa').value.trim();
+            const normWa = normalisasiWA(rawWa);
+            const cardWa = document.getElementById('cardRewardWa');
+            const infoWa = document.getElementById('infoRewardWa');
+            const badgeProg = document.getElementById('badgeProgressWa');
+            const barProg = document.getElementById('barProgressWa');
+
+            diskonRewardLoyalitas = 0;
+            idTransaksiDiklaim = [];
+
+            if (!normWa || normWa.length < 8) {
+                cardWa.classList.add('hidden');
                 updateCheckoutUI();
                 return;
             }
 
-            // Hanya ambil pesanan sukses yang kode uniknya BELUM diklaim
             const { data, error } = await db.from('pesanan')
-                .select('id, kode_unik, status')
-                .eq('nomor_wa', wa)
+                .select('id, kode_unik, nomor_wa, status, kode_unik_klaim')
                 .eq('status', 'Selesai')
                 .eq('kode_unik_klaim', false);
 
-            if (data) {
-                const totalBelumKlaim = data.length;
-                const sisaKeSembilan = totalBelumKlaim % 10;
-                const progressKe = sisaKeSembilan === 0 && totalBelumKlaim > 0 ? 10 : sisaKeSembilan;
+            if (!error && data) {
+                const cocok = data.filter(item => normalisasiWA(item.nomor_wa) === normWa);
+                const totalBelumKlaim = cocok.length;
+                const sisaModulo = totalBelumKlaim % 10;
 
-                if (totalBelumKlaim > 0 && totalBelumKlaim % 10 === 0) {
-                    // Akumulasi murni dari transaksi yang belum diklaim
-                    diskonRewardLoyalitas = data.reduce((sum, item) => sum + (parseInt(item.kode_unik) || 0), 0);
-                    // Simpan ID baris transaksi agar nanti ditandai true (reset)
-                    idTransaksiDiklaim = data.map(item => item.id);
-                    
-                    infoWa.innerHTML = `🎉 Selamat! Terkumpul ${totalBelumKlaim} transaksi belum diklaim. Akumulasi murni kode unik sebesar <b>${formatRp(diskonRewardLoyalitas)}</b> otomatis menjadi potongan belanja!`;
-                    infoWa.classList.remove('hidden');
+                cardWa.classList.remove('hidden');
+
+                if (totalBelumKlaim > 0 && sisaModulo === 0) {
+                    diskonRewardLoyalitas = cocok.reduce((sum, item) => sum + (parseInt(item.kode_unik) || 0), 0);
+                    idTransaksiDiklaim = cocok.map(item => item.id);
+
+                    badgeProg.innerText = "10 / 10 SIAP KLAIM!";
+                    barProg.style.width = "100%";
+                    barProg.classList.replace('bg-primary', 'bg-success');
+                    infoWa.innerHTML = `<span class="text-success">🎉 Selamat! Anda sudah mengumpulkan ${totalBelumKlaim} transaksi belum diklaim. Diskon <b>${formatRp(diskonRewardLoyalitas)}</b> otomatis memotong total transfer Anda!</span>`;
                 } else {
-                    infoWa.innerHTML = `ℹ️ Transaksi aktif belum diklaim: ${totalBelumKlaim}x. (Belanja ${10 - progressKe}x lagi untuk mencairkan akumulasi kode unik!)`;
-                    infoWa.classList.remove('hidden');
+                    const progressLangkah = sisaModulo;
+                    const persen = (progressLangkah / 10) * 100;
+                    const kurangBelanja = 10 - progressLangkah;
+
+                    badgeProg.innerText = `${progressLangkah} / 10`;
+                    barProg.style.width = `${persen}%`;
+                    barProg.classList.replace('bg-success', 'bg-primary');
+                    infoWa.innerHTML = `Transaksi selesai belum diklaim: <b>${totalBelumKlaim}x</b>. Belanja <b>${kurangBelanja}x lagi</b> untuk mencairkan akumulasi kode unik sebagai diskon langsung!`;
                 }
             }
             updateCheckoutUI();
         }
 
         function updateCheckoutUI() {
-            let total = 0;
+            let subtotal = 0;
             const list = document.getElementById('listCheckout'); list.innerHTML = '';
-            keranjang.forEach(x => { total += x.harga * x.qty; list.innerHTML += `<p>• ${x.qty}x ${x.nama}</p>`; });
-            
-            const vInfo = document.getElementById('infoVoucherDipakai');
-            if(activeVoucher.saldo > 0) {
-                vInfo.innerText = `🔹 Dipotong Voucher: -${formatRp(activeVoucher.saldo)}`;
-                vInfo.classList.remove('hidden');
-            } else { vInfo.classList.add('hidden'); }
+            keranjang.forEach(x => {
+                const lineTot = x.harga * x.qty;
+                subtotal += lineTot;
+                list.innerHTML += `<div class="flex justify-between"><span>${x.qty}x ${x.nama}</span><span class="font-bold">${formatRp(lineTot)}</span></div>`;
+            });
+            if (keranjang.length === 0) {
+                list.innerHTML = '<p class="text-xs text-gray-400 italic">Belum ada item dipilih.</p>';
+            }
 
-            const rInfo = document.getElementById('infoDiskonReward');
-            if(diskonRewardLoyalitas > 0) {
-                rInfo.innerText = `🎁 Potongan Akumulasi Kode Unik: -${formatRp(diskonRewardLoyalitas)}`;
-                rInfo.classList.remove('hidden');
-            } else { rInfo.classList.add('hidden'); }
+            const alertMin = document.getElementById('alertMinBelanja');
+            const teksKurang = document.getElementById('teksKurangBelanja');
+            if (subtotal > 0 && subtotal < MIN_BELANJA) {
+                teksKurang.innerText = `Subtotal belanja Anda saat ini ${formatRp(subtotal)}. Tambahkan barang minimal ${formatRp(MIN_BELANJA - subtotal)} lagi (minimal belanja ${formatRp(MIN_BELANJA)}).`;
+                alertMin.classList.remove('hidden');
+            } else {
+                alertMin.classList.add('hidden');
+            }
 
-            // Hitung total akhir setelah dikurangi voucher & akumulasi kode unik
-            finalTotalRaw = Math.max(0, (total + kodeUnik) - activeVoucher.saldo - diskonRewardLoyalitas);
-            if (total === 0) finalTotalRaw = 0;
+            const rowReward = document.getElementById('rowDiskonReward');
+            if(diskonRewardLoyalitas > 0 && subtotal >= MIN_BELANJA) {
+                document.getElementById('txtDiskonReward').innerText = `- ${formatRp(diskonRewardLoyalitas)}`;
+                rowReward.classList.remove('hidden');
+            } else {
+                rowReward.classList.add('hidden');
+            }
 
-            document.getElementById('txtKodeUnik').innerText = kodeUnik;
+            const rowVoucher = document.getElementById('rowDiskonVoucher');
+            if(activeVoucher.saldo > 0 && subtotal >= MIN_BELANJA) {
+                document.getElementById('txtDiskonVoucher').innerText = `- ${formatRp(activeVoucher.saldo)}`;
+                rowVoucher.classList.remove('hidden');
+            } else {
+                rowVoucher.classList.add('hidden');
+            }
+
+            const totalSebelumPotongan = subtotal + kodeUnik;
+            const totalPotongan = (subtotal >= MIN_BELANJA ? (activeVoucher.saldo + diskonRewardLoyalitas) : 0);
+            finalTotalRaw = subtotal === 0 ? 0 : Math.max(0, totalSebelumPotongan - totalPotongan);
+
+            document.getElementById('txtSubtotalBarang').innerText = formatRp(subtotal);
+            document.getElementById('txtKodeUnikRow').innerText = `+ ${formatRp(kodeUnik)}`;
             document.getElementById('txtTotalTransfer').innerText = formatRp(finalTotalRaw);
 
             const cb = document.getElementById('caraBayar');
-            if (finalTotalRaw === 0 && total > 0) { 
-                cb.innerHTML = '<option>🎫 Voucher / Reward (Lunas)</option>'; 
-            } else { 
-                cb.innerHTML = '<option value="Transfer Bank">🏦 Transfer Bank (BRI)</option>'; 
+            const boxRek = document.getElementById('boxRekeningTujuan');
+            const boxBukti = document.getElementById('boxUploadBukti');
+            const catatanTf = document.getElementById('catatanTransferLunas');
+
+            if (finalTotalRaw === 0 && subtotal >= MIN_BELANJA) {
+                cb.innerHTML = '<option value="Potongan Diskon / Voucher">🎁 Lunas Terpotong Diskon / Voucher</option>';
+                boxRek.classList.add('hidden');
+                boxBukti.classList.add('hidden');
+                catatanTf.innerText = "Tagihan terpenuhi penuh oleh diskon/voucher (tidak perlu transfer)";
+            } else {
+                cb.innerHTML = '<option value="Transfer Bank">🏦 Transfer Bank (BRI)</option>';
+                boxRek.classList.remove('hidden');
+                boxBukti.classList.remove('hidden');
+                catatanTf.innerText = `Termasuk kode unik +${kodeUnik} untuk memudahkan verifikasi admin`;
             }
         }
 
         async function prosesPesanan() {
             if(keranjang.length === 0) return Swal.fire('Oops','Keranjang belanja masih kosong!','warning');
+
+            const subtotal = getSubtotalKeranjang();
+            if (subtotal < MIN_BELANJA) {
+                return Swal.fire({
+                    icon: 'warning',
+                    title: 'Minimal Belanja Rp 30.000',
+                    text: `Total belanja barang Anda baru ${formatRp(subtotal)}. Tambahkan minimal ${formatRp(MIN_BELANJA - subtotal)} lagi untuk melanjutkan.`
+                });
+            }
+
             const nama = document.getElementById('p_nama').value.trim();
             const wbp = document.getElementById('p_wbp').value.trim();
-            const wa = document.getElementById('p_wa').value.trim();
+            const rawWa = document.getElementById('p_wa').value.trim();
+            const wa = normalisasiWA(rawWa);
             const file = document.getElementById('p_bukti').files[0];
             const metode = document.getElementById('caraBayar').value;
 
-            if(!nama || !wbp || !wa) return Swal.fire('Error','Harap lengkapi Nama, WBP, dan WA.','error');
+            if(!nama || !wbp || !wa || wa.length < 8) return Swal.fire('Error','Harap lengkapi Nama Pengirim, Nama WBP, dan Nomor WhatsApp yang valid.','error');
             if(finalTotalRaw > 0 && !file) return Swal.fire('Error','Harap upload bukti transfer!','error');
 
             const btn = document.getElementById('btnKirimPesanan');
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...'; btn.disabled = true;
 
             try {
+                await cekRewardLoyalitas();
+
                 let imgUrl = "";
-                if(file) {
+                if(file && finalTotalRaw > 0) {
                     const ext = file.name.split('.').pop();
                     const path = `bukti_transfer/tf_${Date.now()}.${ext}`;
                     const { data: ud, error: ue } = await db.storage.from('KANTIN-ASSETS').upload(path, file, { upsert: true });
@@ -571,7 +775,7 @@
                     item_pesanan: keranjang.map(x => `${x.qty}x ${x.nama}`).join(', '),
                     total_harga: finalTotalRaw, 
                     kode_unik: kodeUnik, 
-                    kode_unik_klaim: false, // Default awal belum diklaim
+                    kode_unik_klaim: false,
                     bukti_transfer: imgUrl, 
                     status: "Menunggu Verifikasi",
                     cara_bayar: metode, 
@@ -582,47 +786,50 @@
                 const { error: eInsert } = await db.from('pesanan').insert(d_psn);
                 if(eInsert) throw eInsert;
 
-                // Update stok
                 for(let item of keranjang) {
                     await db.rpc('kurangi_stok_barang', { row_id: item.id, jumlah_kurangi: item.qty });
                 }
 
-                // Matikan voucher jika terpakai
-                if(activeVoucher.id) {
+                if(activeVoucher.id && subtotal >= MIN_BELANJA) {
                     await db.from('vouchers').update({ is_active: false }).eq('id', activeVoucher.id);
                 }
 
-                // JIKA REWARD KODE UNIK DIPAKAI: Tandai true (reset) agar transaksi lama tidak terhitung dobel di masa depan
-                if (diskonRewardLoyalitas > 0 && idTransaksiDiklaim.length > 0) {
+                if (diskonRewardLoyalitas > 0 && idTransaksiDiklaim.length > 0 && subtotal >= MIN_BELANJA) {
                     await db.from('pesanan')
                         .update({ kode_unik_klaim: true })
                         .in('id', idTransaksiDiklaim);
                 }
 
-                // Tampilkan sukses
                 document.getElementById('checkout-form-container').classList.add('hidden');
                 document.getElementById('sukses-container').classList.remove('hidden');
                 document.getElementById('txtResiSukses').innerText = resi;
                 
-                const b64Struk = drawReceiptCanvas(d_psn, keranjang, finalTotalRaw, resi);
+                const b64Struk = drawReceiptCanvas(d_psn, keranjang, finalTotalRaw, resi, diskonRewardLoyalitas, activeVoucher.saldo);
                 document.getElementById('imgStruk').src = b64Struk;
                 document.getElementById('btnDownloadStruk').href = b64Struk;
 
-                // Reset state lokal
-                keranjang = []; kodeUnik = Math.floor(Math.random() * (299 - 11 + 1)) + 11; activeVoucher = {id:null, saldo:0, kode:null}; diskonRewardLoyalitas = 0; idTransaksiDiklaim = [];
+                keranjang = [];
+                kodeUnik = Math.floor(Math.random() * (299 - 11 + 1)) + 11;
+                activeVoucher = {id:null, saldo:0, kode:null};
+                diskonRewardLoyalitas = 0;
+                idTransaksiDiklaim = [];
+                document.getElementById('p_bukti').value = '';
+                document.getElementById('inputVoucher').value = '';
+                document.getElementById('pesanVoucher').innerHTML = '';
+                document.getElementById('cardRewardWa').classList.add('hidden');
                 refreshAll();
                 
             } catch(e) {
                 console.error(e); Swal.fire('Gagal', e.message, 'error');
             } finally {
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Pesanan'; btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Pesanan Sekarang'; btn.disabled = false;
             }
         }
 
         function belanjaLagi() {
             document.getElementById('checkout-form-container').classList.remove('hidden');
             document.getElementById('sukses-container').classList.add('hidden');
-            document.querySelectorAll('.nav-btn')[1].click(); // Balik ke Etalase
+            document.querySelectorAll('.nav-btn')[1].click();
         }
 
         // ==========================================
@@ -630,50 +837,53 @@
         // ==========================================
         async function lacakPesanan() {
             const resi = document.getElementById('inputLacak').value.trim();
-            if(!resi) return Swal.fire('Info','Masukkan no resi','info');
+            if(!resi) return Swal.fire('Info','Masukkan nomor resi','info');
             
             const { data, error } = await db.from('pesanan').select('*').ilike('no_resi', `%${resi}`).order('id', {ascending: false});
             const hsl = document.getElementById('hasilLacak'); hsl.classList.remove('hidden');
             
-            if(!data || data.length === 0) { hsl.innerHTML = '<div class="text-red-500 text-center font-bold">Resi tidak ditemukan.</div>'; return; }
+            if(!data || data.length === 0) { hsl.innerHTML = '<div class="text-red-500 text-center font-bold text-sm">Resi tidak ditemukan.</div>'; return; }
             
             const d = data[0];
-            let s_color = d.status === 'Selesai' ? 'green' : (d.status.includes('Batal') ? 'red' : 'blue');
-            let bg_color = d.status === 'Selesai' ? '#e8f5e9' : (d.status.includes('Batal') ? '#ffebee' : '#e3f2fd');
+            let s_color = d.status === 'Selesai' ? 'green' : (d.status.includes('Batal') || d.status.includes('Ditolak') ? 'red' : 'blue');
+            let bg_color = d.status === 'Selesai' ? '#e8f5e9' : (d.status.includes('Batal') || d.status.includes('Ditolak') ? '#ffebee' : '#e3f2fd');
 
             let html = `
             <hr class="my-4">
-            <p class="text-sm">📦 Resi: <b class="font-mono text-primary">${d.no_resi}</b></p>
-            <p class="text-sm">Pemesan: <b>${d.nama_pemesan} (${d.nomor_wa || '-'})</b></p> 
-            <p class="text-sm">Penerima: <b>${d.untuk_siapa}</b></p>
+            <div class="space-y-1 text-sm">
+                <p>📦 Resi: <b class="font-mono text-primary">${d.no_resi}</b></p>
+                <p>Pemesan: <b>${d.nama_pemesan} (${d.nomor_wa || '-'})</b></p> 
+                <p>Penerima: <b>${d.untuk_siapa}</b></p>
+                <p>Total: <b class="text-gray-900">${formatRp(d.total_harga)}</b></p>
+            </div>
             <div style="background:${bg_color}; border:1px solid ${s_color};" class="p-3 rounded-xl text-center mt-3 mb-4">
-                <h4 style="color:${s_color}" class="font-bold text-lg m-0">${d.status}</h4>
+                <h4 style="color:${s_color}" class="font-extrabold text-base m-0">${d.status}</h4>
             </div>
         `;
 
-            if(d.foto_penerima) html += `<img src="${d.foto_penerima}" class="w-full rounded mb-4" alt="Bukti Serah Terima">`;
+            if(d.foto_penerima) html += `<img src="${d.foto_penerima}" class="w-full rounded-xl mb-4 border" alt="Bukti Serah Terima">`;
 
             if (d.status === "Menunggu Verifikasi") {
                 const wp = new Date(d.created_at);
                 const hrsPassed = Math.abs(new Date() - wp) / 36e5;
                 if(hrsPassed >= 4) {
                     html += `
-                    <div class="bg-red-50 text-red-800 p-3 rounded-xl border border-red-200 text-sm mb-3">
+                    <div class="bg-red-50 text-red-800 p-3 rounded-xl border border-red-200 text-xs mb-3">
                         Waktu tunggu verifikasi telah melewati 4 jam. Anda dapat membatalkan pesanan dan menarik saldo menjadi voucher.
                     </div>
-                    <button onclick='batalkanDanRefund(${JSON.stringify(d)})' class="w-full bg-red-600 text-white font-bold py-2 rounded-xl"><i class="fas fa-times"></i> Batalkan & Refund</button>`;
+                    <button onclick='batalkanDanRefund(${JSON.stringify(d)})' class="w-full bg-red-600 text-white font-bold py-2.5 rounded-xl text-sm"><i class="fas fa-times"></i> Batalkan & Refund</button>`;
                 }
             } else if (d.status === "Selesai") {
                 if(!d.rating) {
                     html += `
                     <div class="mt-4 border-t pt-4">
-                        <h4 class="font-bold mb-2">Beri Ulasan</h4>
-                        <select id="r_rating" class="w-full border p-2 rounded mb-2"><option value="5">⭐⭐⭐⭐⭐ Sangat Baik</option><option value="4">⭐⭐⭐⭐ Baik</option><option value="3">⭐⭐⭐ Cukup</option><option value="2">⭐⭐ Kurang</option><option value="1">⭐ Buruk</option></select>
-                        <textarea id="r_komen" class="w-full border p-2 rounded mb-2" placeholder="Tulis komentar..."></textarea>
-                        <button onclick="kirimUlasan(${d.id})" class="w-full bg-gray-800 text-white font-bold py-2 rounded-xl">Kirim Ulasan</button>
+                        <h4 class="font-extrabold text-sm mb-2">Beri Ulasan Pesanan</h4>
+                        <select id="r_rating" class="w-full border p-2.5 rounded-xl mb-2 text-sm font-bold"><option value="5">⭐⭐⭐⭐⭐ Sangat Baik</option><option value="4">⭐⭐⭐⭐ Baik</option><option value="3">⭐⭐⭐ Cukup</option><option value="2">⭐⭐ Kurang</option><option value="1">⭐ Buruk</option></select>
+                        <textarea id="r_komen" class="w-full border p-2.5 rounded-xl mb-2 text-sm" placeholder="Tulis komentar Anda..."></textarea>
+                        <button onclick="kirimUlasan(${d.id})" class="w-full bg-gray-900 text-white font-extrabold py-2.5 rounded-xl text-sm">Kirim Ulasan</button>
                     </div>`;
                 } else {
-                    html += `<div class="mt-4 bg-gray-50 p-3 rounded-xl"><p class="text-sm font-bold">Rating Anda: ${'⭐'.repeat(d.rating)}</p><p class="text-sm text-gray-600 italic">"${d.ulasan || '-'}"</p></div>`;
+                    html += `<div class="mt-4 bg-gray-50 p-3.5 rounded-xl border"><p class="text-xs font-extrabold">Rating Anda: ${'⭐'.repeat(d.rating)}</p><p class="text-xs text-gray-600 italic mt-1">"${d.ulasan || '-'}"</p></div>`;
                 }
             }
             hsl.innerHTML = html;
@@ -703,10 +913,10 @@
                     const imgV = drawVoucherCanvas(d.nama_pemesan, r_tot, kv, d.no_resi);
                     document.getElementById('hasilLacak').innerHTML = `
                         <div class="text-center mt-4">
-                            <h3 class="text-success font-bold text-lg mb-2">Pesanan Dibatalkan!</h3>
-                            <p class="text-sm mb-3">Kode Voucher Refund Anda: <b class="text-primary text-xl">${kv}</b></p>
+                            <h3 class="text-success font-extrabold text-base mb-2">Pesanan Dibatalkan!</h3>
+                            <p class="text-xs mb-3">Kode Voucher Refund Anda: <b class="text-primary text-lg">${kv}</b></p>
                             <img src="${imgV}" class="w-full border-2 border-dashed border-primary rounded-xl mb-3 shadow">
-                            <a download="Voucher_${kv}.jpg" href="${imgV}" class="w-full bg-gray-800 text-white font-bold py-2 rounded-xl block"><i class="fas fa-download"></i> Simpan Voucher</a>
+                            <a download="Voucher_${kv}.jpg" href="${imgV}" class="w-full bg-gray-900 text-white font-extrabold py-2.5 rounded-xl block text-xs"><i class="fas fa-download"></i> Simpan Voucher</a>
                         </div>`;
                     Swal.close();
                 }
@@ -724,37 +934,48 @@
         // ==========================================
         // 7. CANVAS GAMBAR UTILS
         // ==========================================
-        function drawReceiptCanvas(d_psn, list_k, total_byr, resi) {
-            const c = document.createElement('canvas'); c.width = 500; c.height = 800;
+        function drawReceiptCanvas(d_psn, list_k, total_byr, resi, discReward = 0, discVoucher = 0) {
+            const c = document.createElement('canvas'); c.width = 500; c.height = 840;
             const ctx = c.getContext('2d');
             ctx.fillStyle = 'white'; ctx.fillRect(0, 0, c.width, c.height);
             
             ctx.fillStyle = 'black'; ctx.font = 'bold 24px Arial'; ctx.fillText('e-PAS Mart Lapas', 150, 40);
-            ctx.fillStyle = 'gray'; ctx.font = '16px Arial'; ctx.fillText('Bukti Transaksi Resmi', 165, 65);
+            ctx.fillStyle = 'gray'; ctx.font = '15px Arial'; ctx.fillText('Bukti Transaksi Resmi', 170, 64);
             ctx.beginPath(); ctx.moveTo(20, 80); ctx.lineTo(480, 80); ctx.lineWidth = 2; ctx.stroke();
             
-            ctx.fillStyle = 'black'; ctx.font = '16px Arial';
+            ctx.fillStyle = 'black'; ctx.font = '15px Arial';
             let y = 110;
-            ctx.fillText(`NO. RESI    : ${resi}`, 30, y); y += 25;
-            ctx.fillText(`TANGGAL     : ${wibNowFormatted()} WIB`, 30, y); y += 25;
-            ctx.fillText(`PENGIRIM    : ${d_psn.nama_pemesan}`, 30, y); y += 25;
-            ctx.fillText(`NO. WA      : ${d_psn.nomor_wa}`, 30, y); y += 25; 
-            ctx.fillText(`PENERIMA    : ${d_psn.untuk_siapa}`, 30, y); y += 25;
+            ctx.fillText(`NO. RESI    : ${resi}`, 30, y); y += 24;
+            ctx.fillText(`TANGGAL     : ${wibNowFormatted()} WIB`, 30, y); y += 24;
+            ctx.fillText(`PENGIRIM    : ${d_psn.nama_pemesan}`, 30, y); y += 24;
+            ctx.fillText(`NO. WA      : ${d_psn.nomor_wa}`, 30, y); y += 24; 
+            ctx.fillText(`PENERIMA    : ${d_psn.untuk_siapa}`, 30, y); y += 24;
             
-            ctx.beginPath(); ctx.moveTo(20, y+5); ctx.lineTo(480, y+5); ctx.lineWidth = 1; ctx.strokeStyle='gray'; ctx.stroke(); y += 30;
-            ctx.font = 'bold 16px Arial'; ctx.fillText('ITEM PESANAN:', 30, y); y += 30;
+            ctx.beginPath(); ctx.moveTo(20, y+6); ctx.lineTo(480, y+6); ctx.lineWidth = 1; ctx.strokeStyle='gray'; ctx.stroke(); y += 30;
+            ctx.font = 'bold 15px Arial'; ctx.fillText('ITEM PESANAN:', 30, y); y += 28;
             
             list_k.forEach(x => {
-                ctx.font = '16px Arial'; ctx.fillStyle = 'black'; ctx.fillText(`- ${x.nama.substring(0,35)}`, 30, y); y+=20;
+                ctx.font = '15px Arial'; ctx.fillStyle = 'black'; ctx.fillText(`- ${x.nama.substring(0,35)}`, 30, y); y+=19;
                 ctx.fillStyle = 'gray'; ctx.fillText(`  ${x.qty} x ${formatRp(x.harga)}`, 30, y);
-                ctx.fillStyle = 'black'; ctx.textAlign = 'right'; ctx.fillText(formatRp(x.qty * x.harga), 470, y); ctx.textAlign = 'left'; y+=30;
+                ctx.fillStyle = 'black'; ctx.textAlign = 'right'; ctx.fillText(formatRp(x.qty * x.harga), 470, y); ctx.textAlign = 'left'; y+=28;
             });
+
+            if (discReward > 0) {
+                ctx.fillStyle = '#03ac0e'; ctx.font = 'bold 14px Arial';
+                ctx.fillText('DISKON REWARD 10X', 30, y);
+                ctx.textAlign = 'right'; ctx.fillText(`- ${formatRp(discReward)}`, 470, y); ctx.textAlign = 'left'; y += 24;
+            }
+            if (discVoucher > 0) {
+                ctx.fillStyle = '#00AAFF'; ctx.font = 'bold 14px Arial';
+                ctx.fillText('POTONGAN VOUCHER', 30, y);
+                ctx.textAlign = 'right'; ctx.fillText(`- ${formatRp(discVoucher)}`, 470, y); ctx.textAlign = 'left'; y += 24;
+            }
             
-            ctx.beginPath(); ctx.moveTo(20, y+10); ctx.lineTo(480, y+10); ctx.lineWidth = 2; ctx.strokeStyle='black'; ctx.stroke(); y += 40;
-            ctx.font = 'bold 18px Arial'; ctx.fillText('TOTAL TRANSFER', 30, y);
-            ctx.fillStyle = '#c62828'; ctx.textAlign = 'right'; ctx.font = 'bold 20px Arial'; ctx.fillText(formatRp(total_byr), 470, y); ctx.textAlign = 'left'; y += 60;
+            ctx.beginPath(); ctx.moveTo(20, y+8); ctx.lineTo(480, y+8); ctx.lineWidth = 2; ctx.strokeStyle='black'; ctx.stroke(); y += 36;
+            ctx.font = 'bold 17px Arial'; ctx.fillStyle = 'black'; ctx.fillText('TOTAL TRANSFER', 30, y);
+            ctx.fillStyle = '#c62828'; ctx.textAlign = 'right'; ctx.font = 'bold 20px Arial'; ctx.fillText(formatRp(total_byr), 470, y); ctx.textAlign = 'left'; y += 55;
             
-            ctx.fillStyle = 'gray'; ctx.font = 'italic 16px Arial'; ctx.textAlign = 'center'; ctx.fillText('TERIMA KASIH ATAS KUNJUNGAN ANDA', 250, y);
+            ctx.fillStyle = 'gray'; ctx.font = 'italic 15px Arial'; ctx.textAlign = 'center'; ctx.fillText('TERIMA KASIH ATAS KUNJUNGAN ANDA', 250, y);
             return c.toDataURL('image/jpeg', 0.9);
         }
 
@@ -781,7 +1002,7 @@
             ctx.fillStyle = '#00AAFF'; ctx.font = 'bold 22px Arial'; ctx.fillText(resi, 420, y+110);
             
             ctx.fillStyle = '#F0F0F0'; ctx.fillRect(31, 280, 588, 49);
-            ctx.fillStyle = '#333'; ctx.font = 'italic 14px Arial'; ctx.fillText('CARA PAKAI: Masukkan kode voucher di atas pada menu "Pembayaran" (Berlaku potongan)', 50, 310);
+            ctx.fillStyle = '#333'; ctx.font = 'italic 14px Arial'; ctx.fillText('CARA PAKAI: Masukkan kode voucher di atas pada menu "Pembayaran"', 50, 310);
             
             return c.toDataURL('image/jpeg', 0.95);
         }
@@ -789,7 +1010,7 @@
         // ==========================================
         // 8. COPY TO CLIPBOARD UTILS
         // ==========================================
-        function salinTotal() { navigator.clipboard.writeText(finalTotalRaw); document.getElementById('msgCopyTotal').classList.remove('hidden'); setTimeout(()=>document.getElementById('msgCopyTotal').classList.add('hidden'), 2000); }
+        function salinTotal() { navigator.clipboard.writeText(String(finalTotalRaw)); document.getElementById('msgCopyTotal').classList.remove('hidden'); setTimeout(()=>document.getElementById('msgCopyTotal').classList.add('hidden'), 2000); }
         function salinResi() { navigator.clipboard.writeText(document.getElementById('txtResiSukses').innerText); document.getElementById('msgCopyResi').classList.remove('hidden'); setTimeout(()=>document.getElementById('msgCopyResi').classList.add('hidden'), 2000); }
         function salinRekening() {
             navigator.clipboard.writeText("031801001106561"); 
@@ -811,7 +1032,10 @@
             if(tabId === 'tab-pesan' && keranjang.length > 0) cartBar.classList.replace('translate-y-40', 'translate-y-0');
             else cartBar.classList.replace('translate-y-0', 'translate-y-40');
             
-            if(tabId === 'tab-checkout') updateCheckoutUI();
+            if(tabId === 'tab-checkout') {
+                cekRewardLoyalitas();
+                updateCheckoutUI();
+            }
         }
         
         // ==========================================
@@ -853,11 +1077,11 @@
                     const teksUlasan = item.ulasan ? `"${item.ulasan}"` : '<span class="text-gray-400 italic">Tidak ada teks ulasan</span>';
                     
                     html += `
-                        <div class="min-w-[240px] max-w-[240px] bg-white p-4 rounded-xl border border-gray-200 shadow-sm snap-center shrink-0 flex flex-col justify-between">
-                            <p class="text-sm text-gray-700 mb-3 italic line-clamp-3">${teksUlasan}</p>
-                            <div class="border-t pt-2 mt-auto">
-                                <p class="text-xs font-bold text-gray-900">${namaSamaran}</p>
-                                <p class="text-xs mt-1">${bintang}</p>
+                        <div class="min-w-[250px] max-w-[250px] bg-white p-4 rounded-2xl border border-gray-100 shadow-sm snap-center shrink-0 flex flex-col justify-between">
+                            <p class="text-xs text-gray-700 mb-3 italic line-clamp-3 leading-relaxed">${teksUlasan}</p>
+                            <div class="border-t pt-2.5 mt-auto">
+                                <p class="text-xs font-extrabold text-gray-900">${namaSamaran}</p>
+                                <p class="text-xs mt-0.5">${bintang}</p>
                             </div>
                         </div>
                     `;
