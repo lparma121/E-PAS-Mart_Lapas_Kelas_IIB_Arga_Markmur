@@ -76,7 +76,7 @@
                     <div class="text-white max-w-2xl">
                         <span class="inline-block bg-primary/90 text-white text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Layanan Resmi</span>
                         <h2 class="text-2xl md:text-4xl font-black mb-1 leading-tight">Belanja Praktis & Transparan</h2>
-                        <p class="text-xs md:text-sm text-gray-200">Layanan pemesanan kebutuhan non-tunai untuk WBP Lapas Kelas IIB Arga Makmur (Minimal belanja Rp 30.000).</p>
+                        <p class="text-xs md:text-sm text-gray-200">Layanan pemesanan kebutuhan non-tunai untuk WBP Lapas Kelas IIB Arga Makmur (Bebas nominal belanja; min. Rp 30.000 untuk klaim diskon).</p>
                     </div>
                 </div>
             </div>
@@ -89,10 +89,10 @@
                 <div class="flex-1">
                     <div class="flex flex-wrap items-center gap-2 mb-1">
                         <h3 class="font-extrabold text-lg">Reward Diskon 10x Belanja</h3>
-                        <span class="bg-yellow-300 text-gray-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">OTOMATIS TERPOTONG</span>
+                        <span class="bg-yellow-300 text-gray-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">MIN. BELANJA RP 30.000</span>
                     </div>
                     <p class="text-xs md:text-sm text-blue-50 leading-relaxed">
-                        Setiap kode unik pada transaksi sukses terakumulasi. Pada transaksi ke-10 (setiap kelipatan 10 transaksi belum diklaim), seluruh akumulasi kode unik langsung menjadi <b>potongan nominal transfer</b> dan hitungan direset dari 0.
+                        Setiap kode unik pada transaksi sukses terakumulasi. Pada kelipatan 10 transaksi belum diklaim, akumulasi kode unik dapat memotong nominal transfer jika subtotal belanja minimal <b>Rp 30.000</b>.
                     </p>
                 </div>
             </div>
@@ -101,11 +101,11 @@
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                 <div class="bg-white p-4 rounded-2xl text-center shadow-sm border border-gray-100">
                     <div class="w-12 h-12 rounded-2xl bg-blue-50 text-primary flex items-center justify-center text-xl mx-auto mb-3 font-extrabold">1</div>
-                    <h4 class="font-extrabold text-sm mb-1">Pilih Produk</h4><p class="text-xs text-gray-500">Minimal belanja Rp 30.000.</p>
+                    <h4 class="font-extrabold text-sm mb-1">Pilih Produk</h4><p class="text-xs text-gray-500">Bebas nominal belanja.</p>
                 </div>
                 <div class="bg-white p-4 rounded-2xl text-center shadow-sm border border-gray-100">
                     <div class="w-12 h-12 rounded-2xl bg-orange-50 text-price flex items-center justify-center text-xl mx-auto mb-3 font-extrabold">2</div>
-                    <h4 class="font-extrabold text-sm mb-1">Cek & Transfer</h4><p class="text-xs text-gray-500">Diskon & voucher otomatis dihitung.</p>
+                    <h4 class="font-extrabold text-sm mb-1">Cek & Transfer</h4><p class="text-xs text-gray-500">Diskon aktif mulai Rp 30.000.</p>
                 </div>
                 <div class="bg-white p-4 rounded-2xl text-center shadow-sm border border-gray-100">
                     <div class="w-12 h-12 rounded-2xl bg-green-50 text-success flex items-center justify-center text-xl mx-auto mb-3 font-extrabold">3</div>
@@ -149,7 +149,7 @@
                     <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
                     <input type="text" id="searchInput" placeholder="Cari nama barang di kantin..." class="w-full pl-11 pr-5 py-3.5 rounded-2xl bg-white border border-gray-200 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 shadow-sm text-sm font-semibold">
                 </div>
-                <p class="text-center text-xs text-gray-500 font-bold mt-2"><i class="fas fa-info-circle text-primary mr-1"></i> Minimal belanja per pesanan: <span class="text-gray-800">Rp 30.000</span></p>
+                <p class="text-center text-xs text-gray-500 font-bold mt-2"><i class="fas fa-info-circle text-primary mr-1"></i> Bebas nominal belanja • <span class="text-gray-800">Min. Rp 30.000 untuk dapat diskon</span></p>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4" id="productGrid">
                 <div class="col-span-full text-center py-10"><i class="fas fa-spinner fa-spin text-3xl text-primary"></i> Memuat Produk...</div>
@@ -162,15 +162,15 @@
                 <div id="checkout-form-container">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-xl font-extrabold text-gray-900"><i class="fas fa-wallet text-primary mr-1"></i> Proses Pembayaran</h3>
-                        <span class="text-xs font-bold text-gray-500 bg-white px-3 py-1 rounded-full border">Min. Rp 30.000</span>
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Bebas Nominal</span>
                     </div>
 
-                    <!-- Peringatan Minimal Belanja -->
-                    <div id="alertMinBelanja" class="hidden bg-amber-50 border border-amber-300 text-amber-900 p-4 rounded-2xl mb-4 flex items-start gap-3">
-                        <i class="fas fa-exclamation-triangle text-amber-600 text-lg mt-0.5 shrink-0"></i>
+                    <!-- Info Syarat Diskon Rp 30.000 -->
+                    <div id="infoSyaratDiskon" class="hidden bg-sky-50 border border-sky-200 text-sky-900 p-4 rounded-2xl mb-4 flex items-start gap-3">
+                        <i class="fas fa-tag text-primary text-lg mt-0.5 shrink-0"></i>
                         <div class="text-xs leading-relaxed">
-                            <p class="font-extrabold text-sm mb-0.5">Minimal Belanja Rp 30.000 Belum Tercapai</p>
-                            <p id="teksKurangBelanja">Tambahkan barang lagi agar total belanja mencapai minimal Rp 30.000.</p>
+                            <p class="font-extrabold text-sm mb-0.5">Belanja Tetap Bisa Diproses (Diskon Min. Rp 30.000)</p>
+                            <p id="teksSyaratDiskon">Pesanan Anda tetap bisa dikirim dengan nominal berapapun. Tambah belanja hingga minimal Rp 30.000 agar diskon/voucher dapat diterapkan.</p>
                         </div>
                     </div>
 
@@ -204,7 +204,8 @@
 
                     <!-- Voucher Refund -->
                     <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm mb-4">
-                        <label class="text-xs font-extrabold uppercase tracking-wide text-gray-600 mb-2 block"><i class="fas fa-ticket-alt text-price mr-1"></i> Voucher Refund (Opsional)</label>
+                        <label class="text-xs font-extrabold uppercase tracking-wide text-gray-600 mb-1 block"><i class="fas fa-ticket-alt text-price mr-1"></i> Voucher Refund (Opsional)</label>
+                        <p class="text-[11px] text-gray-500 mb-2">Berlaku untuk subtotal belanja minimal Rp 30.000.</p>
                         <div class="flex gap-2">
                             <input type="text" id="inputVoucher" placeholder="Contoh: REF-1234" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-primary focus:outline-none text-sm font-bold uppercase">
                             <button type="button" onclick="cekVoucher()" class="bg-gray-900 hover:bg-gray-800 text-white px-5 rounded-xl font-bold text-sm transition shrink-0">Pakai</button>
@@ -219,7 +220,7 @@
                         
                         <div class="border-t pt-3 space-y-1.5 text-sm">
                             <div class="flex justify-between text-gray-600">
-                                <span>Subtotal Barang (Min. Rp 30.000)</span>
+                                <span>Subtotal Barang</span>
                                 <span id="txtSubtotalBarang" class="font-bold">Rp0</span>
                             </div>
                             <div class="flex justify-between text-gray-600">
@@ -279,8 +280,7 @@
                                     <span class="text-xs font-extrabold text-emerald-900 bg-white px-2.5 py-0.5 rounded-full border border-emerald-200">GOPAY</span>
                                 </div>
                                 <div class="flex items-center justify-between bg-white px-3.5 py-2.5 border border-emerald-100 rounded-xl mt-2">
-                                    <!-- Ganti dengan nomor GoPay tujuan yang aktif -->
-                                    <span class="font-mono font-extrabold text-base sm:text-lg text-emerald-700 tracking-wider" id="txtNoGopay">085196892215</span>
+                                    <span class="font-mono font-extrabold text-base sm:text-lg text-emerald-700 tracking-wider" id="txtNoGopay">08xxxxxxxxxx</span>
                                     <button type="button" onclick="salinGopay()" class="text-emerald-700 hover:bg-emerald-600 hover:text-white bg-emerald-50 px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 font-extrabold transition">
                                         <i class="fas fa-copy"></i> Salin
                                     </button>
@@ -351,7 +351,7 @@
             </div>
             <div id="isiModalCart" class="p-4 overflow-y-auto flex-grow space-y-2.5"></div>
             <div class="p-4 border-t bg-gray-50">
-                <p id="statusMinCart" class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg mb-2.5 hidden">Minimal belanja Rp 30.000</p>
+                <p id="statusMinCart" class="text-[11px] font-bold text-sky-800 bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-lg mb-2.5 hidden"></p>
                 <div class="flex justify-between font-extrabold text-base mb-3">
                     <span class="text-gray-600">Total Barang:</span>
                     <span id="totModalCart" class="text-price text-lg">Rp0</span>
@@ -364,7 +364,7 @@
     <!-- FLOATING CART BAR -->
     <div id="floatingCart" class="fixed bottom-[78px] left-1/2 transform -translate-x-1/2 w-[92%] max-w-md bg-gray-900 text-white rounded-2xl shadow-2xl px-4 py-3 flex justify-between items-center transition-transform duration-300 translate-y-40 z-40">
         <div>
-            <p class="text-[11px] text-gray-400 font-bold mb-0.5"><span id="cartCountBar">0</span> item • <span id="cartMinHint" class="text-amber-300">Min. Rp 30.000</span></p>
+            <p class="text-[11px] text-gray-400 font-bold mb-0.5"><span id="cartCountBar">0</span> item • <span id="cartMinHint" class="text-emerald-300">Bebas nominal</span></p>
             <p class="text-base font-black text-white leading-none" id="cartTotalBar">Rp0</p>
         </div>
         <button onclick="toggleCartModal()" class="bg-primary hover:bg-primaryDark text-white px-4 py-2.5 rounded-xl font-extrabold text-xs transition flex items-center gap-2 shadow">
@@ -403,7 +403,7 @@
         // 2. CEK JAM OPERASIONAL & KONFIGURASI
         // ==========================================
         const JAM_BUKA = 8, JAM_TUTUP = 17;
-        const MIN_BELANJA = 30000;
+        const MIN_DISKON = 30000; // Minimal belanja untuk mendapatkan diskon/voucher
 
         function cekJamOperasional() {
             const now = new Date();
@@ -573,15 +573,15 @@
 
             const statusMinCart = document.getElementById('statusMinCart');
             const minHint = document.getElementById('cartMinHint');
-            if (count > 0 && total < MIN_BELANJA) {
-                const kurang = MIN_BELANJA - total;
-                statusMinCart.innerText = `Kurang ${formatRp(kurang)} lagi untuk mencapai minimal belanja ${formatRp(MIN_BELANJA)}`;
+            if (count > 0 && total < MIN_DISKON) {
+                const kurang = MIN_DISKON - total;
+                statusMinCart.innerText = `Bebas order nominal berapapun. Tambah ${formatRp(kurang)} lagi agar syarat diskon/voucher (min. ${formatRp(MIN_DISKON)}) terpenuhi.`;
                 statusMinCart.classList.remove('hidden');
-                minHint.innerText = `Kurang ${formatRp(kurang)}`;
-                minHint.className = 'text-amber-300';
+                minHint.innerText = `Diskon min. ${formatRp(MIN_DISKON)}`;
+                minHint.className = 'text-sky-300';
             } else {
                 statusMinCart.classList.add('hidden');
-                minHint.innerText = 'Min. belanja terpenuhi';
+                minHint.innerText = count > 0 ? 'Syarat diskon terpenuhi' : 'Bebas nominal';
                 minHint.className = 'text-emerald-300';
             }
 
@@ -644,7 +644,12 @@
             const { data, error } = await db.from('vouchers').select('*').eq('kode_voucher', kode).eq('is_active', true);
             if(data && data.length > 0) {
                 activeVoucher = { id: data[0].id, saldo: Number(data[0].saldo) || 0, kode: data[0].kode_voucher };
-                msg.innerHTML = `<span class="text-success"><i class="fas fa-check-circle mr-1"></i> Voucher aktif! Potongan: ${formatRp(activeVoucher.saldo)}</span>`;
+                const subtotal = getSubtotalKeranjang();
+                if (subtotal < MIN_DISKON) {
+                    msg.innerHTML = `<span class="text-sky-700"><i class="fas fa-info-circle mr-1"></i> Voucher (${formatRp(activeVoucher.saldo)}) tersimpan. Berlaku saat belanja min. ${formatRp(MIN_DISKON)}.</span>`;
+                } else {
+                    msg.innerHTML = `<span class="text-success"><i class="fas fa-check-circle mr-1"></i> Voucher aktif! Potongan: ${formatRp(activeVoucher.saldo)}</span>`;
+                }
             } else {
                 activeVoucher = { id: null, saldo: 0, kode: null };
                 msg.innerHTML = `<span class="text-danger"><i class="fas fa-times-circle mr-1"></i> Kode tidak valid atau sudah terpakai.</span>`;
@@ -666,6 +671,7 @@
             const infoWa = document.getElementById('infoRewardWa');
             const badgeProg = document.getElementById('badgeProgressWa');
             const barProg = document.getElementById('barProgressWa');
+            const subtotal = getSubtotalKeranjang();
 
             diskonRewardLoyalitas = 0;
             idTransaksiDiklaim = [];
@@ -685,17 +691,22 @@
                 const cocok = data.filter(item => normalisasiWA(item.nomor_wa) === normWa);
                 const totalBelumKlaim = cocok.length;
                 const sisaModulo = totalBelumKlaim % 10;
+                const akumulasiKode = cocok.reduce((sum, item) => sum + (parseInt(item.kode_unik) || 0), 0);
 
                 cardWa.classList.remove('hidden');
 
                 if (totalBelumKlaim > 0 && sisaModulo === 0) {
-                    diskonRewardLoyalitas = cocok.reduce((sum, item) => sum + (parseInt(item.kode_unik) || 0), 0);
-                    idTransaksiDiklaim = cocok.map(item => item.id);
-
                     badgeProg.innerText = "10 / 10 SIAP KLAIM!";
                     barProg.style.width = "100%";
-                    barProg.classList.replace('bg-primary', 'bg-success');
-                    infoWa.innerHTML = `<span class="text-success">🎉 Selamat! Anda sudah mengumpulkan ${totalBelumKlaim} transaksi belum diklaim. Diskon <b>${formatRp(diskonRewardLoyalitas)}</b> otomatis memotong total transfer Anda!</span>`;
+                    if (subtotal >= MIN_DISKON) {
+                        diskonRewardLoyalitas = akumulasiKode;
+                        idTransaksiDiklaim = cocok.map(item => item.id);
+                        barProg.classList.replace('bg-primary', 'bg-success');
+                        infoWa.innerHTML = `<span class="text-success">🎉 Selamat! Diskon <b>${formatRp(diskonRewardLoyalitas)}</b> aktif dan otomatis memotong total transfer Anda!</span>`;
+                    } else {
+                        barProg.classList.replace('bg-success', 'bg-primary');
+                        infoWa.innerHTML = `Anda punya hak diskon <b>${formatRp(akumulasiKode)}</b>. Tambah belanja hingga min. <b>${formatRp(MIN_DISKON)}</b> untuk mengaktifkannya (atau tetap bisa order tanpa diskon).`;
+                    }
                 } else {
                     const progressLangkah = sisaModulo;
                     const persen = (progressLangkah / 10) * 100;
@@ -704,7 +715,7 @@
                     badgeProg.innerText = `${progressLangkah} / 10`;
                     barProg.style.width = `${persen}%`;
                     barProg.classList.replace('bg-success', 'bg-primary');
-                    infoWa.innerHTML = `Transaksi selesai belum diklaim: <b>${totalBelumKlaim}x</b>. Belanja <b>${kurangBelanja}x lagi</b> untuk mencairkan akumulasi kode unik sebagai diskon langsung!`;
+                    infoWa.innerHTML = `Transaksi selesai belum diklaim: <b>${totalBelumKlaim}x</b>. Belanja <b>${kurangBelanja}x lagi</b> (min. ${formatRp(MIN_DISKON)} saat klaim) untuk mencairkan akumulasi kode unik!`;
                 }
             }
             updateCheckoutUI();
@@ -722,17 +733,18 @@
                 list.innerHTML = '<p class="text-xs text-gray-400 italic">Belum ada item dipilih.</p>';
             }
 
-            const alertMin = document.getElementById('alertMinBelanja');
-            const teksKurang = document.getElementById('teksKurangBelanja');
-            if (subtotal > 0 && subtotal < MIN_BELANJA) {
-                teksKurang.innerText = `Subtotal belanja Anda saat ini ${formatRp(subtotal)}. Tambahkan barang minimal ${formatRp(MIN_BELANJA - subtotal)} lagi (minimal belanja ${formatRp(MIN_BELANJA)}).`;
-                alertMin.classList.remove('hidden');
+            const syaratDiskonTerpenuhi = subtotal >= MIN_DISKON;
+            const infoDiskon = document.getElementById('infoSyaratDiskon');
+            const teksSyarat = document.getElementById('teksSyaratDiskon');
+            if (subtotal > 0 && !syaratDiskonTerpenuhi) {
+                teksSyarat.innerText = `Subtotal saat ini ${formatRp(subtotal)} (tetap bisa diproses). Belanja minimal ${formatRp(MIN_DISKON)} untuk menggunakan diskon reward 10x atau voucher.`;
+                infoDiskon.classList.remove('hidden');
             } else {
-                alertMin.classList.add('hidden');
+                infoDiskon.classList.add('hidden');
             }
 
             const rowReward = document.getElementById('rowDiskonReward');
-            if(diskonRewardLoyalitas > 0 && subtotal >= MIN_BELANJA) {
+            if(diskonRewardLoyalitas > 0 && syaratDiskonTerpenuhi) {
                 document.getElementById('txtDiskonReward').innerText = `- ${formatRp(diskonRewardLoyalitas)}`;
                 rowReward.classList.remove('hidden');
             } else {
@@ -740,7 +752,7 @@
             }
 
             const rowVoucher = document.getElementById('rowDiskonVoucher');
-            if(activeVoucher.saldo > 0 && subtotal >= MIN_BELANJA) {
+            if(activeVoucher.saldo > 0 && syaratDiskonTerpenuhi) {
                 document.getElementById('txtDiskonVoucher').innerText = `- ${formatRp(activeVoucher.saldo)}`;
                 rowVoucher.classList.remove('hidden');
             } else {
@@ -748,7 +760,7 @@
             }
 
             const totalSebelumPotongan = subtotal + kodeUnik;
-            const totalPotongan = (subtotal >= MIN_BELANJA ? (activeVoucher.saldo + diskonRewardLoyalitas) : 0);
+            const totalPotongan = (syaratDiskonTerpenuhi ? (activeVoucher.saldo + diskonRewardLoyalitas) : 0);
             finalTotalRaw = subtotal === 0 ? 0 : Math.max(0, totalSebelumPotongan - totalPotongan);
 
             document.getElementById('txtSubtotalBarang').innerText = formatRp(subtotal);
@@ -758,7 +770,7 @@
             const cb = document.getElementById('caraBayar');
             const pilihanSebelumnya = cb.value;
 
-            if (finalTotalRaw === 0 && subtotal >= MIN_BELANJA) {
+            if (finalTotalRaw === 0 && subtotal > 0 && syaratDiskonTerpenuhi) {
                 cb.innerHTML = '<option value="Potongan Diskon / Voucher">🎁 Lunas Terpotong Diskon / Voucher</option>';
             } else {
                 cb.innerHTML = `
@@ -776,13 +788,7 @@
             if(keranjang.length === 0) return Swal.fire('Oops','Keranjang belanja masih kosong!','warning');
 
             const subtotal = getSubtotalKeranjang();
-            if (subtotal < MIN_BELANJA) {
-                return Swal.fire({
-                    icon: 'warning',
-                    title: 'Minimal Belanja Rp 30.000',
-                    text: `Total belanja barang Anda baru ${formatRp(subtotal)}. Tambahkan minimal ${formatRp(MIN_BELANJA - subtotal)} lagi untuk melanjutkan.`
-                });
-            }
+            const syaratDiskonTerpenuhi = subtotal >= MIN_DISKON;
 
             const nama = document.getElementById('p_nama').value.trim();
             const wbp = document.getElementById('p_wbp').value.trim();
@@ -800,8 +806,12 @@
             try {
                 await cekRewardLoyalitas();
 
+                const rewardDipakai = syaratDiskonTerpenuhi ? diskonRewardLoyalitas : 0;
+                const voucherDipakai = syaratDiskonTerpenuhi ? activeVoucher.saldo : 0;
+                const totalTagihanFix = Math.max(0, (subtotal + kodeUnik) - (rewardDipakai + voucherDipakai));
+
                 let imgUrl = "";
-                if(file && finalTotalRaw > 0) {
+                if(file && totalTagihanFix > 0) {
                     const ext = file.name.split('.').pop();
                     const path = `bukti_transfer/tf_${Date.now()}.${ext}`;
                     const { data: ud, error: ue } = await db.storage.from('KANTIN-ASSETS').upload(path, file, { upsert: true });
@@ -816,7 +826,7 @@
                     untuk_siapa: wbp, 
                     nomor_wa: wa,
                     item_pesanan: keranjang.map(x => `${x.qty}x ${x.nama}`).join(', '),
-                    total_harga: finalTotalRaw, 
+                    total_harga: totalTagihanFix, 
                     kode_unik: kodeUnik, 
                     kode_unik_klaim: false,
                     bukti_transfer: imgUrl, 
@@ -833,11 +843,11 @@
                     await db.rpc('kurangi_stok_barang', { row_id: item.id, jumlah_kurangi: item.qty });
                 }
 
-                if(activeVoucher.id && subtotal >= MIN_BELANJA) {
+                if(activeVoucher.id && voucherDipakai > 0) {
                     await db.from('vouchers').update({ is_active: false }).eq('id', activeVoucher.id);
                 }
 
-                if (diskonRewardLoyalitas > 0 && idTransaksiDiklaim.length > 0 && subtotal >= MIN_BELANJA) {
+                if (rewardDipakai > 0 && idTransaksiDiklaim.length > 0) {
                     await db.from('pesanan')
                         .update({ kode_unik_klaim: true })
                         .in('id', idTransaksiDiklaim);
@@ -847,7 +857,7 @@
                 document.getElementById('sukses-container').classList.remove('hidden');
                 document.getElementById('txtResiSukses').innerText = resi;
                 
-                const b64Struk = drawReceiptCanvas(d_psn, keranjang, finalTotalRaw, resi, diskonRewardLoyalitas, activeVoucher.saldo);
+                const b64Struk = drawReceiptCanvas(d_psn, keranjang, totalTagihanFix, resi, rewardDipakai, voucherDipakai);
                 document.getElementById('imgStruk').src = b64Struk;
                 document.getElementById('btnDownloadStruk').href = b64Struk;
 
